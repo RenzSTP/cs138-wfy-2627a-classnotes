@@ -601,11 +601,11 @@ $ F(1) =  sum_(n = 1)^(infinity) -A_n $
 
 $ F(1) =  sum_(n = 1)^(infinity) -(-20 (1 / ((2n - 1) pi))^2) $
 
-$ 5/2 =  sum_(n = 1)^(infinity) (1 / ((2n - 1)^2 pi^2) $
+$ 5/2 =  sum_(n = 1)^(infinity) (1 / ((2n - 1)^2 pi^2)) $
 
-$ pi^2/8 =  sum_(n = 1)^(infinity) (1 / ((2n - 1)^2 pi^2) $
+$ pi^2/8 =  sum_(n = 1)^(infinity) (1 / ((2n - 1)^2 pi^2)) $
 
-$sum_(n = 1)^(infinity) (1 / ((2n - 1)^2 pi^2) = (pi^2) / 8$
+$sum_(n = 1)^(infinity) (1 / ((2n - 1)^2 pi^2)) = (pi^2) / 8$
 
 Now, let's substitute $x = 1/2$ to get the other series
 
@@ -636,28 +636,22 @@ a. $ sum_(n = 1)^(infinity) (1 / ((2n - 1)^2 pi^2) = (pi^2) / 8 $
 
 b. $ sum_(n = 1)^(infinity) (-3(pi^2) / ((2n - 1) pi) + 8 / ((2n - 1))^3) (-1)^n =  -(pi^3)/2 $
 
-
-
-]
-
-Some references because I think Trench's Book had a typo, so I needed to verify the sequence
+References for Verification and Theory
 
 https://math.stackexchange.com/questions/1714921/evaluating-sum-n-1-infty-frac1n21?__cf_chl_rt_tk=DQzTUne7lYonRYcH1ril0t2NRUwyPPbG_tCwMAvTktY-1795833137-1.0.1.1-R_ZIKZWJOns2UmViq2RukqTa8qh.U9UjKAf3xkB7ku8 -> series given by trench
-
-https://share.google/aimode/7GAsVS6TIOTw6FzZ6
-
-Theory from Trench can be found here:
-
 https://math.libretexts.org/Bookshelves/Differential_Equations/Elementary_Differential_Equations_with_Boundary_Value_Problems_(Trench)/11%3A_Boundary_Value_Problems_and_Fourier_Expansions/11.02%3A_Fourier_Series_I
-
-Verification of Compendium Problems
-
 https://math.stackexchange.com/questions/108834/use-fourier-series-for-computing-sum-n-1-infty-frac12n-12 -> series in mind for the compendium problem
 
+AI 1: Gemini
+Purpose: Verify that Trench's Book had a Typographical Error and verify the answer to compendium problem 1.
+Link: THe link for this does not work, however, an exported PDF can be found in the repository
 
-Chatgpt convos (i tortured myself too much for the compendium problem, so I used chatgpt to verify my answer)
-
-
+AI 2 and 3: ChatGPT 6
+Purpose: Find and fix mistakes in my remix problem. Note that I still verified and fixed the changes myself.
+Link:
 https://chatgpt.com/share/6b110a4b-42c4-83ec-bd5d-812d03d510e5
 
 https://chatgpt.com/share/6b110bec-f53c-83ec-9024-9620b1f6dc87
+
+
+]

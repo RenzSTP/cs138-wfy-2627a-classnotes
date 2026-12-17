@@ -117,6 +117,8 @@ This derivation will be taken from the lecture. Do not confuse this with the mat
 
 Note unlike the reference material, the eigenfunctions are not orthonormalized.
 
+The ideas are still similar, and can be seen on Handout given in Uvle (POTW Topic: Generalized Fourier Series)
+
 $f(x) = sum_1^infinity c_n y_n (x)$
 
 Let's try getting a specific $c_n$, specifically $c_m$
