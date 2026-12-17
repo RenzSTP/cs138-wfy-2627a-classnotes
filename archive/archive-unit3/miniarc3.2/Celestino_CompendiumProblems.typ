@@ -173,6 +173,7 @@
   *Solution.*
 
   // get r(x) by referring to the Sturm-Liouville problem used for the ordinary fourier series
+  The weight part of the weighted product funtion 
 
   // present the formula for the generalized fourier series
   The formula for the generalized Fourier series for $f(x)$ over an interval $[0, L]$ is: 
@@ -183,15 +184,84 @@
   // compute c_n for 1, sine, and cosine
   We need to compute the $c_n$ for each of the three basis functions in the set given above, with $L = 1$. 
 
-  Note that: 
+  Calculate each function's weighted product with itself (using in the case of sine and cosine the identities of $cos 2 theta$: 
   $ 
   chevron.l 1, 1 chevron.r = integral_0^1 1 dif x = x bar_0^1 = 1 \
-  chevron.l sin(n pi x), sin(n pi x) chevron.r = integral_0^L sin^2(n pi x) dif x \
+  chevron.l sin(n pi x), sin(n pi x) chevron.r = integral_0^1 sin^2(n pi x) dif x \
+  = 1/2 integral_0^1 1 - cos(2n pi x) dif x 
+  = 1/2 integral_0^1 1 dif x - 1/2 integral_0^1 cos(2n pi x) dif x \
+  = 1/2 - 1/(4n pi) sin (2n pi) = 1/2 \
   chevron.l cos(n pi x), cos(n pi x) chevron.r = 
-  integral_0^L cos^2(n pi x) dif x
+  integral_0^1 cos^2(n pi x) dif x \
+  = 1/2 integral_0^1 1 + cos(2n pi x) dif x dif x 
+  = 1/2 integral_0^1 1 dif x + 1/2 integral_0^1 cos(2n pi x) dif x \
+  = 1/2 + 1/(4n pi) sin (2n pi) = 1/2 \
+  $
+
+  Now calculate each function's weighted product with $f$: 
+  $
+  chevron.l (1-x), 1 chevron.r = integral_0^1 (1-x) dif x \
+  = integral_0^1 1 dif x - integral_0^1 x dif x = 1 - 1/2 = 1/2
+  $
+  The ones involving sine and cosine will require integration by parts. 
+  $
+  chevron.l (1-x), sin(n pi x) chevron.r = integral_0^1 (1 - x)sin(n pi x) dif x \
+  = integral_0^1 sin(n pi x) dif x - integral_0^1 x sin(n pi x) dif x \
+  = -1/(n pi) (cos(n pi) - 1) - (- 1/(n pi) cos(n pi)) \
+  = (1 - (-1)^n)/(n pi) + (-1)^n/(n pi) = 1/(n pi)
+  $
+
+  $
+  chevron.l (1-x), cos(n pi x) chevron.r = integral_0^1 (1 - x)cos(n pi x) dif x \
+  = integral_0^1 cos(n pi x) dif x - integral_0^1 x cos(n pi x) dif x \
+  = 0 - (1/(n^2 pi^2) cos(n pi) - 1/(n^2 pi^2)) \
+  = (1 - (-1)^n)/(n^2 pi^2)
+  $
+
+  From here, we can construct the generalized Fourier series on these basis functions. 
+  $
+  f(x) ~ sum_(n=1)^infinity (1/2)/1(1) + 1/(n pi) / (1/2) sin(n pi x) + (1 - (-1)^n)/(n^2 pi^2) / (1/2) cos(n pi x) \
+  => sum_(n=1)^infinity 1/2 + 2/(n pi) sin(n pi x) + (2(1 - (-1)^n))/(n^2 pi^2) cos(n pi x) \
+  => 1/2 + sum_(n=1)^infinity 2/(n pi) sin(n pi x) + (2(1 - (-1)^n))/(n^2 pi^2) cos(n pi x)
   $
 
   // compre cosine coefficient to the one obtained in #2
+  Let's compare it to the series obtained by the "ordinary" formula: 
+  $ f(x) ~ A_0 + sum_(n=1)^infinity A_n cos((n pi x)/L) + B_n sin((n pi x)/L) $
+
+  Substitute in $L = 1$: 
+  $ f(x) ~ A_0 + sum_(n=1)^infinity A_n cos(n pi x) + B_n sin(n pi x) $
+
+  Solve for $A_0$, $A_n$, and $B_n$, also with $L = 1$ (use the half-interval formula for this problem, since the interval is only $[0,1]$): 
+  $
+  A_0 = 1/L integral_0^L f(x) dif x = integral_0^1 (1-x) dif x \
+  = integral_0^1 1 dif x - integral_0^1 x dif x = 1 - 1/2 = 1/2
+  $
+
+  $
+  A_n = 2 integral_0^1 (1-x)cos(n pi x) dif x \
+  = 2 integral_0^1 cos(n pi x) dif x - 2 integral_0^1 x cos(n pi x) dif x \
+  = 0 - 2(1/(n^2 pi^2) cos(n pi) - 1/(n^2 pi^2)) \
+  = (2(1 - (-1)^n))/(n^2 pi^2)
+  $
+
+  $
+  B_n = 2 integral_0^1 (1-x)sin(n pi x) dif x \
+  = 2 integral_0^1 sin(n pi x) dif x - 2 integral_0^1 x sin(n pi x) dif x \
+  = -2/(n pi) (cos(n pi) - 1) - (- 2/(n pi) cos(n pi)) \
+  = 2[(1 - (-1)^n)/(n pi) + (-1)^n/(n pi)] = 2/(n pi)
+  $
+
+  Substitute them back in: 
+  $ 
+  f(x) ~ A_0 + sum_(n=1)^infinity A_n cos(n pi x) + B_n sin(n pi x) \
+  => 1/2 + sum_(n=1)^infinity (2(1 - (-1)^n))/(n^2 pi^2) cos(n pi x) + 2/(n pi) sin(n pi x) 
+  $
 
   // note that the comparison still works over half intervals 
+  The coefficients are the same.
+
+  It can be noted from this solution that the "ordinary" Fourier series formulae calculate the weighted product of $f$ with each basis function --- the numerator of each coefficient function. It cann also be noted that the weighted products of sin and cosine with themselves over the interval $[0,1]$, for all $n$, are $1/2$, so that the denominator of each coefficient function is $1/2$ (which is equivalent to multiplying by 2, as is done in the "ordinary" formula). 
+
+  (The weighted products of sine and cosine with themselves over the interval $[0,1]$, for all $n$, in fact evaluate to 1, so the generalized formula checks out over the whole interval.)
   ]
