@@ -632,7 +632,7 @@ $ -(pi^3)/2 =  sum_(n = 1)^(infinity) (-3(pi^2) / ((2n - 1) pi) + 8 / ((2n - 1))
 
 And so, we have the ff. series
 
-a. $ sum_(n = 1)^(infinity) (1 / ((2n - 1)^2 pi^2) = (pi^2) / 8 $
+a. $ sum_(n = 1)^(infinity) (1 / ((2n - 1)^2 pi^2) = (pi^2)) / 8 $
 
 b. $ sum_(n = 1)^(infinity) (-3(pi^2) / ((2n - 1) pi) + 8 / ((2n - 1))^3) (-1)^n =  -(pi^3)/2 $
 
@@ -646,6 +646,8 @@ AI 1: Gemini
 Purpose: Verify that Trench's Book had a Typographical Error and verify the answer to compendium problem 1.
 Link: THe link for this does not work, however, an exported PDF can be found in the repository
 
+This has filename: Google-Search_summation-of-0-to-infinity-(1-(n^2-+-1)_20261205-1613
+
 AI 2 and 3: ChatGPT 6
 Purpose: Find and fix mistakes in my remix problem. Note that I still verified and fixed the changes myself.
 Link:
@@ -653,5 +655,12 @@ https://chatgpt.com/share/6b110a4b-42c4-83ec-bd5d-812d03d510e5
 
 https://chatgpt.com/share/6b110bec-f53c-83ec-9024-9620b1f6dc87
 
+This has filenames:
+
+ChatGPT_Correct-Fourier-coefficients_20261205-1614
+ChatGPT_Correct-Fourier-coefficients(1)_20261205-1614
+
+These can be found in the github repository or the google drive submission/
+Specifically in Folder archive/archive-unit3/miniarc3.2/Albano_CompendiumArc3LLM
 
 ]
