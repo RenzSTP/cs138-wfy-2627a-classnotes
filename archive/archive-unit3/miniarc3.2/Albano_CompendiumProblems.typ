@@ -646,7 +646,7 @@ AI 1: Gemini
 Purpose: Verify that Trench's Book had a Typographical Error and verify the answer to compendium problem 1.
 Link: THe link for this does not work, however, an exported PDF can be found in the repository
 
-This has filename: Google-Search_summation-of-0-to-infinity-(1-(n^2-+-1)_20261205-1613
+This has filename: Google-Search_summation-of-0-to-infinity-(1-(n^2-+-1)\_20261205-1613
 
 AI 2 and 3: ChatGPT 6
 Purpose: Find and fix mistakes in my remix problem. Note that I still verified and fixed the changes myself.
@@ -658,7 +658,7 @@ https://chatgpt.com/share/6b110bec-f53c-83ec-9024-9620b1f6dc87
 This has filenames:
 
 ChatGPT_Correct-Fourier-coefficients_20261205-1614
-ChatGPT_Correct-Fourier-coefficients(1)_20261205-1614
+ChatGPT_Correct-Fourier-coefficients(1)\_20261205-1614
 
 These can be found in the github repository or the google drive submission/
 Specifically in Folder archive/archive-unit3/miniarc3.2/Albano_CompendiumArc3LLM
