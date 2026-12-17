@@ -24,31 +24,30 @@
 
 
 
-// // COMPENDIUM PROBLEMS
+// COMPENDIUM PROBLEMS
 
-// // title page separator
-// #include "compendium_title.typ"
+#include "compendium_title.typ"
 
-// // MINI-ARC 3.1
-// #include "miniarc3.1/compendium.typ"
+#pagebreak(weak: true)
+#include "miniarc3.1/compendium.typ"
 
-// // MINI-ARC 3.2
-// #include "miniarc3.2/compendium.typ"
+#pagebreak(weak: true)
+#include "miniarc3.2/compendium.typ"
 
-// // MINI-ARC 3.3
-// #include "miniarc3.3/compendium.typ"
+#pagebreak(weak: true)
+#include "miniarc3.3/compendium.typ"
 
-// // MINI-ARC 3.4
-// #include "miniarc3.4/compendium.typ"
+#pagebreak(weak: true)
+#include "miniarc3.4/compendium.typ"
 
-// // MINI-ARC 3.5
-// #include "miniarc3.5/compendium.typ"
+#pagebreak(weak: true)
+#include "miniarc3.5/compendium.typ"
 
-// // MINI-ARC 3.6
-// #include "miniarc3.6/compendium.typ"
+#pagebreak(weak: true)
+#include "miniarc3.6/compendium.typ"
 
-// // MINI-ARC 3.7
-// #include "miniarc3.7/compendium.typ"
+#pagebreak(weak: true)
+#include "miniarc3.7/compendium.typ"
 
-// // MINI-ARC 3.8
-// #include "miniarc3.8/compendium.typ"
+#pagebreak(weak: true)
+#include "miniarc3.8/compendium.typ"
