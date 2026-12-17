@@ -1,0 +1,20 @@
+#set document(title: [CS 138 Class Notes and Contributions])
+
+#let start-arc() = [
+  #pagebreak(weak: true)
+  #counter(page).update(1)
+  #counter(math.equation).update(0)
+  #counter(figure.where(kind: image)).update(0)
+  #counter(figure.where(kind: table)).update(0)
+]
+
+#include "archive-unit1/main.typ"
+
+#start-arc()
+#include "archive-unit2/compiled.typ"
+
+#start-arc()
+#include "archive-unit3/compiled.typ"
+
+#pagebreak(weak: true)
+#include "contribution_compilation.typ"
