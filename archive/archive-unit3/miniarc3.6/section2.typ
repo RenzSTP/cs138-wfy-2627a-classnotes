@@ -1,7 +1,7 @@
 #import "../assets.typ": *
 
 #set page(
-  header: [CS 138 / Numerical methods for PDEs #h(1fr)],
+  header: numbered-header[CS 138 / Numerical methods for PDEs],
   numbering: "1",
 )
 
@@ -39,12 +39,12 @@
 
 #let stencil-label(x, y, body) = place(top + left, dx: x, dy: y, body)
 
-#section-subheading(1, [Introduction])
+#section-subheading(1, [Introduction], target: <toc-a3-6-ftcs-introduction>)
 
 FTCS is an explicit finite difference method for time-dependent PDEs. It uses a forward difference in time and a central difference in space. The next time level can be computed directly from the current one, without solving simultaneous equations.
 
 \
-#section-subheading(2, [Heat equation and notation])
+#section-subheading(2, [Heat equation and notation], target: <toc-a3-6-heat-notation>)
 
 Consider a rod of length $L$ with constant thermal diffusivity $alpha > 0$:
 
@@ -53,7 +53,7 @@ $ u_t = alpha u_(x x), quad 0 < x < L, quad t > 0. $
 Let $h = Delta x = L slash m$, $k = Delta t$, $x_i = i h$ and $t_j = j k$. Write $w_i^j approx u(x_i, t_j)$, where $i = 0, dots, m$ and $j = 0, 1, dots$. The subscript denotes position and the superscript denotes time (not a power).
 
 \
-#section-subheading(3, [Derivation of the FTCS recurrence])
+#section-subheading(3, [Derivation of the FTCS recurrence], target: <toc-a3-6-ftcs-recurrence>)
 
 At an interior grid point, approximate the derivatives by
 
@@ -85,7 +85,7 @@ $
 The stencil combines three known values to calculate a single unknown. Its local truncation error (in the difference equation divided by $k$) is $O(k + h^2)$; the standard sufficient stability restriction is $0 < r <= 1/2$. Detailed analysis is covered in the subsequent sections.
 
 \
-#section-subheading(4, [Initial and boundary conditions])
+#section-subheading(4, [Initial and boundary conditions], target: <toc-a3-6-initial-boundary>)
 
 The initial condition $u(x, 0) = f(x)$ gives $w_i^0 = f(x_i)$. Dirichlet boundary conditions prescribe the endpoint temperatures at every time level.
 
@@ -102,7 +102,7 @@ The initial condition $u(x, 0) = f(x)$ gives $w_i^0 = f(x_i)$. Dirichlet boundar
 The recurrence is unchanged for nonhomogeneous Dirichlet conditions; use the prescribed endpoint values at the current time when updating neighboring interior nodes. Assume compatible initial and boundary values at $t = 0$.
 
 \
-#section-subheading(5, [Computational procedure])
+#section-subheading(5, [Computational procedure], target: <toc-a3-6-computational-procedure>)
 
 + Choose $h$ and $k$, then compute $r = (alpha k)/h^2$ and check $r <= 1/2$.
 + Fill the initial row from $f(x_i)$ and impose the boundary conditions.
@@ -114,7 +114,7 @@ The recurrence is unchanged for nonhomogeneous Dirichlet conditions; use the pre
 ]
 
 \
-#section-subheading(6, [Worked example: homogeneous boundaries])
+#section-subheading(6, [Worked example: homogeneous boundaries], target: <toc-a3-6-homogeneous>)
 
 Solve $u_t = u_(x x)$ on $0 < x < 1$ with $u(x, 0) = 4x(1 - x)$ and $u(0, t) = u(1, t) = 0$. Approximate the solution at $t = 0.05$ using $h = 0.25$, $k = 0.025$.
 
@@ -153,7 +153,7 @@ Solve $u_t = u_(x x)$ on $0 < x < 1$ with $u(x, 0) = 4x(1 - x)$ and $u(0, t) = u
 ]
 
 \ \
-#section-subheading(7, [Worked example: nonhomogeneous boundaries])
+#section-subheading(7, [Worked example: nonhomogeneous boundaries], target: <toc-a3-6-nonhomogeneous>)
 
 Consider $u_t = u_(x x)$ on $0 < x < 1$, $u(x, 0) = 100 x^2$, $u(0, t) = 0$ and $u(1, t) = 100$. Use $h = 0.25$ and $k = 0.025$ to approximate the temperature at $t = 0.05$.
 

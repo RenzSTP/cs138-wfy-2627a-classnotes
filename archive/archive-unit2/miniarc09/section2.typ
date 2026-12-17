@@ -26,7 +26,7 @@
 
 // SECTION SUBHEADER1
 
-#section-subheading("1", "Solution")
+#section-subheading("1", "Solution", target: <toc-a2-09-solution>)
 #h(2em) // fix indent for 1st paragraph
 Given a BVP, the solution can be approximated as $ f(x) approx sum_(j=0)^(n) a_j Phi_j (x) $ 
 
@@ -139,7 +139,7 @@ $
 \ \
 
 // SECTION SUBHEADER2
-#section-subheading("2", "Choice of Points")
+#section-subheading("2", "Choice of Points", target: <toc-a2-09-points>)
 #h(2em) // fix indent for 1st paragraph
 
 Common choices of collocation points include uniform (equally-spaced) points and Chebyshev points.
@@ -156,7 +156,7 @@ $
 x_i = (a+b)/2 - (b-a)/2 cos((i pi)/ n), 0 <= i <= n
 $
 
-#section-subheading("3", "Examples")
+#section-subheading("3", "Examples", target: <toc-a2-09-examples>)
 
 #example(number: 5)[
 From Heath

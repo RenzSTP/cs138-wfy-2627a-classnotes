@@ -29,7 +29,7 @@
 
 
 // SECTION SUBHEADER1
-#section-subheading("1", "The Algorithm")
+#section-subheading("1", "The Algorithm", target: <toc-a2-10-algorithm>)
 As explained in the detour section, we can take inspiration from Newton's method to derive an algorithm to numerically solve nonlinear BVPs.
 
 \
@@ -46,7 +46,7 @@ As explained in the detour section, we can take inspiration from Newton's method
 \ 
 
 // SECTION SUBHEADER2
-#section-subheading("2", "Worked Example")
+#section-subheading("2", "Worked Example", target: <toc-a2-10-examples>)
 #example(number: "1")[
   Solve the nonlinear BVP using 3 interior points:
 $

@@ -57,7 +57,7 @@ Sturm-Liouville form, use the procedure discussed
 in Section 2 to obtain its Sturm-Liouville form.
 
 // STEP 2
-#section-subheading("2", "Determine the Eigenvalues and Eigenfunctions")
+#section-subheading("2", "Determine the Eigenvalues and Eigenfunctions", target: <toc-a3-2-eigenvalues>)
 #h(1em)
 
 Solve the differential equation subject to the given
@@ -76,7 +76,7 @@ weighted inner product.
 ]
 
 // STEP 3
-#section-subheading("3", "Compute the Weighted Inner Products")
+#section-subheading("3", "Compute the Weighted Inner Products", target: <toc-a3-2-inner-products>)
 #h(2em)
 
 Recall that the weighted inner product is defined as
@@ -97,7 +97,7 @@ $ chevron.l y_n, y_n chevron.r_r
   = integral_a^b y_n^2(x) r(x) d x. $
 
 // STEP 4
-#section-subheading("4", "Compute the Generalized Fourier Coefficients")
+#section-subheading("4", "Compute the Generalized Fourier Coefficients", target: <toc-a3-2-fourier-coefficients>)
 #h(2em)
 
 Using the weighted inner products obtained in the
@@ -115,7 +115,7 @@ $ c_n =
   (integral_a^b y_n^2(x) r(x) d x). $
 
 // STEP 5
-#section-subheading("5", "Construct the Generalized Fourier Series")
+#section-subheading("5", "Construct the Generalized Fourier Series", target: <toc-a3-2-construction>)
 #h(2em)
 
 Substitute the generalized Fourier coefficients
@@ -136,6 +136,7 @@ the indexing of the eigenfunctions obtained in Step 2.
 
 
 #show: notes.with(
+  target: <toc-a3-2-worked-series>,
   title: [Section 5: Worked Example: Generalized Fourier Series],
 )
 

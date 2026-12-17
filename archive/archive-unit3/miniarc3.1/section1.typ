@@ -26,7 +26,7 @@
 
 // SECTION SUBHEADER1
 
-#section-subheading("1", "Even and Odd Functions")
+#section-subheading("1", "Even and Odd Functions", target: <toc-a3-1-even-odd>)
 
 #definition(name: "Even function", [$
 f(-x)=-f(x)
@@ -80,7 +80,7 @@ Even functions:
 
 #pagebreak()
 // SECTION SUBHEADER2
-#section-subheading("2", "Orthogonal functions")
+#section-subheading("2", "Orthogonal functions", target: <toc-a3-1-orthogonal>)
 #h(2em) // fix indent for 1st paragraph
 
 #definition(name: "Orthogonal functions")[Two non-zero functions $f$ and $g$ are orthogonal on the interval $[a, b]$ if 

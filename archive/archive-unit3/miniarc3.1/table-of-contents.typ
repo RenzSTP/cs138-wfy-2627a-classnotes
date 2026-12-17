@@ -15,20 +15,7 @@
 #show title: set align(center)
 #show title: set text(size: 48pt)
 
-#let table_of_contents-subitem(title, page) = {
-  grid(
-    columns: (auto, 1fr, auto),
-    column-gutter: 0.5em,
-
-    [#h(1em) #title],
-    box(
-      width: 100%,
-      clip: true,
-      repeat[.]
-    ),
-    [#page],
-  )
-}
+#import "../assets.typ": toc-entry
 
 /// END STYLING
 
@@ -40,23 +27,23 @@
 
   // SECTION 1
   #text(weight: "bold")[I. Preliminaries]
-  #table_of_contents-subitem[Periodic Functions][67]
-  #table_of_contents-subitem[Even and Odd Functions][67]
-  #table_of_contents-subitem[Orthogonal Functions][67]
+
+  #toc-entry(<toc-a3-1-even-odd>)[Even and Odd Functions]
+  #toc-entry(<toc-a3-1-orthogonal>)[Orthogonal Functions]
   
   #v(0.5em)
 
   // SECTION 2
   #text(weight: "bold")[II. Fourier Series]
-  #table_of_contents-subitem[Generalized Fourier Series][67]
-  #table_of_contents-subitem[Fourier Sine Series][67]
-  #table_of_contents-subitem[Fourier Cosine Series][67]
-  #table_of_contents-subitem[Full Fourier Series][67]
+  #toc-entry(<toc-a3-1-generalized>)[Generalized Fourier Series]
+  #toc-entry(<toc-a3-1-sine>)[Fourier Sine Series]
+  #toc-entry(<toc-a3-1-cosine>)[Fourier Cosine Series]
+  #toc-entry(<toc-a3-1-full>)[Full Fourier Series]
   
   // SECTION END
   #text(weight: "bold")[III. Miscellaneous]
-  #table_of_contents-subitem[Contribution Log][69]
-  #table_of_contents-subitem[References][69]
+  #toc-entry(<toc-a3-1-contributions>)[Contribution Log]
+  #toc-entry(<toc-a3-1-references>)[References]
 
 
 // END TITLE PAGE

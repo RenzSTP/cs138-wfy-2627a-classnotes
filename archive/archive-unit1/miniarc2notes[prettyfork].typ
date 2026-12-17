@@ -70,20 +70,7 @@
 ]
 
 
-#let table_of_contents-subitem(title, page) = {
-  grid(
-    columns: (auto, 1fr, auto),
-    column-gutter: 0.5em,
-
-    [#h(1em) #title],
-    box(
-      width: 100%,
-      clip: true,
-      repeat[.]
-    ),
-    [#page],
-  )
-}
+#import "assets.typ": toc-entry
 
 /// END STYLING
 
@@ -129,17 +116,17 @@
   #text(size: 16pt, weight: "bold")[Contents]
   #v(-0.25em)
   #text(weight: "bold")[I. Introduction]
-  #table_of_contents-subitem[Motivation][28]
+  #toc-entry(<toc-a1-factorization-motivation>)[Motivation]
   
   
   #text(weight: "bold")[II. Types of Matrix Factorization]
-  #table_of_contents-subitem[Doolittle and Crout Matrix LU Decomposition][31]
-  #table_of_contents-subitem[In-Place LU Decomposition][33]
-  #table_of_contents-subitem[LDU Decomposition][36]
-  #table_of_contents-subitem[Cholesky LU Decomposition][39]
+  #toc-entry(<toc-a1-factorization-doolittle-crout>)[Doolittle and Crout Matrix LU Decomposition]
+  #toc-entry(<toc-a1-factorization-in-place>)[In-Place LU Decomposition]
+  #toc-entry(<toc-a1-factorization-ldu>)[LDU Decomposition]
+  #toc-entry(<toc-a1-factorization-cholesky>)[Cholesky LU Decomposition]
   #text(weight: "bold")[III. Miscellaneous]
-  #table_of_contents-subitem[Contributions][56]
-  #table_of_contents-subitem[References][57]
+  #toc-entry(<toc-a1-factorization-contributions>)[Contributions]
+  #toc-entry(<toc-a1-factorization-references>)[References]
   
   
   // #pagebreak()
@@ -155,7 +142,7 @@ Solving a system of linear equations $A x = b$ is one of the most common tasks i
 
 #h(10pt)
 
-== Motivating Problem: 
+== Motivating Problem: <toc-a1-factorization-motivation>
 Here, we start with a motivating problem before delving in deeper.
 
  #h(10pt)*Given*:
@@ -300,7 +287,7 @@ If a matrix is non-singular (so that the corresponding linear system is indeed s
 
 
   
-== Doolittle Decomposition
+== Doolittle Decomposition <toc-a1-factorization-doolittle-crout>
 
 $
 A = mat(delim: "[",
@@ -482,7 +469,7 @@ We can also solve this the same way as in Doolittle using Gaussian elimination b
 Think of the sandwich now as the lower bread L with the filling because its diagonal entries are not 1, and the upper bread lost all its filling because its diagonal entries are now 1.
 
 // #pagebreak()
-= In-Place LU Decomposition
+= In-Place LU Decomposition <toc-a1-factorization-in-place>
 === Crout Version
 
 There is another method for solving this without performing Gaussian Elimination.
@@ -499,7 +486,7 @@ We can also do the same thing as above for Doolittle.
 #include "miniarc2/doolittle inplacealgo.typ"
 
 // #pagebreak()
-= LDU Decomposition
+= LDU Decomposition <toc-a1-factorization-ldu>
 
 Now, what if we want $L$ and $U$ to have all diagonal entries as 1?
 
@@ -715,7 +702,7 @@ For the sandwich,
 Now, the both the lower and the upper breads do not have any filling because their diagonals are all equal to 1, and the filling went to D.
 
 // #pagebreak()
-= Cholesky Decomposition
+= Cholesky Decomposition <toc-a1-factorization-cholesky>
 \
 The goal of Cholesky decomposition is to factor a symmetric
 positive definite matrix $A$ as
@@ -1502,7 +1489,7 @@ But since $beta_1, beta_2, ..., beta_n$ was defined to be not all 0, then this d
 
 Getting the eigenvalues can be done using the cofactor method, which is extremely slow, but more methods will be available in the later section of the notes.
 
-= Contribution Log
+= Contribution Log <toc-a1-factorization-contributions>
 
 #table(
   columns: (auto, 1fr),
@@ -1540,4 +1527,4 @@ Getting the eigenvalues can be done using the cofactor method, which is extremel
   [Zabala, Rohan Miguel], [],
 )
 
-#bibliography("miniarc2/refs.bib", full: true, style: "apa") // idk which style
+#bibliography("miniarc2/refs.bib", full: true, style: "apa") <toc-a1-factorization-references> // idk which style

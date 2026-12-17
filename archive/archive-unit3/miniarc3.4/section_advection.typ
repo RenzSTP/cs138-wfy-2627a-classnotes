@@ -29,8 +29,7 @@
 
 #let th(body) = strong(smallcaps(body))
 
-#section-subheading("1", "Problem")
-<diffusion-advection-problem>
+#section-subheading("1", "Problem", target: <diffusion-advection-problem>)
 
 #h(2em)
 
@@ -132,8 +131,7 @@ which transports the quantity in a preferred direction.
 
 #pagebreak()
 #line(length: 100%)
-#section-subheading("2", "Solution")
-<diffusion-advection-solution>
+#section-subheading("2", "Solution", target: <diffusion-advection-solution>)
 
 By separation of variables, assume that the solution is of the form:
 $

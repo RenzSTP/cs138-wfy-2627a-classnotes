@@ -26,7 +26,7 @@
 
 
 // SECTION SUBHEADER1
-#section-subheading("1", "Sturm-Liouville Form")
+#section-subheading("1", "Sturm-Liouville Form", target: <toc-a3-2-prerequisites-form>)
 #h(2em) // fix indent for 1st paragraph
 
 The Sturm-Liouville form provides useful properties
@@ -52,7 +52,7 @@ A Sturm-Liouville eigenvalue problem consists of such a differential equation to
 \
 
 // SECTION SUBHEADER2
-#section-subheading("2", "Achieving Sturm-Liouville Form")
+#section-subheading("2", "Achieving Sturm-Liouville Form", target: <toc-a3-2-achieving-form>)
 #h(2em) // fix indent for 1st paragraph
 
 Consider the differential equation defined on
@@ -150,7 +150,7 @@ been transformed into Sturm-Liouville form.
   $ r(x) = mu(x) R(x). $
 ]
 // SECTION SUBHEADER3
-#section-subheading("3", "Sturm-Liouville Properties")
+#section-subheading("3", "Sturm-Liouville Properties", target: <toc-a3-2-form-properties>)
 
 This section focuses on the second and third properties
 of the Sturm-Liouville theorem, which are particularly

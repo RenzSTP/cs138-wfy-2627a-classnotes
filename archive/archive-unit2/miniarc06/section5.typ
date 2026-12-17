@@ -31,7 +31,7 @@
 
 
 
-#section-subheading("1", "Special Second Order Differential Equations")
+#section-subheading("1", "Special Second Order Differential Equations", target: <toc-a2-06-special-second-order-equations>)
 
 Among the applications of the Sturm-Liouville theorem, it can be used in transforming classical second-order differential equations (SODEs) such as the Legendre, Chebyshev, Hermite, Laguerre, and Bessel equations into the Sturm-Liouville form.
 

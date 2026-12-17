@@ -23,7 +23,7 @@
   title: [Miscellaneous],
 )
 
-#section-subheading("1", "Contribution Log")
+#section-subheading("1", "Contribution Log", target: <toc-a2-06-contributions>)
 
 #table(
   columns: (auto, 1fr),
@@ -43,6 +43,6 @@
 )
 \
 
-#section-subheading("2", "References")
+#section-subheading("2", "References", target: <toc-a2-06-references>)
 + Burden and Faires. _Numerical Analysis_.
 + C. H. Edwards, D. E. Penney, D. T. Calvis, _Differential Equations and Boundary Value Problems: Computing and Modeling 5th Edition_.

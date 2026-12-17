@@ -23,7 +23,7 @@
   title: [Miscellaneous],
 )
 
-#section-subheading("1", "Contribution Log")
+#section-subheading("1", "Contribution Log", target: <toc-a3-6-contributions>)
 
 #table(
   columns: (auto, 1fr),
@@ -39,7 +39,7 @@
 )
 \
 
-#section-subheading("2", "References")
+#section-subheading("2", "References", target: <toc-a3-6-references>)
 + CS138 Slides
 + Burden and Faires. _Numerical Analysis_.
 + Heath. _Scientific Computing: An Introductory Survey_.

@@ -25,7 +25,7 @@
   justify: true,
   first-line-indent: (amount: 2.0em, all: true)
 )
-#section-subheading("1", "Definition and General Form")
+#section-subheading("1", "Definition and General Form", target: <toc-a2-06-definition>)
 
 The eigenvalue problem $y'' + lambda y = 0$ is a special case of a more general second-order differential equation:
 
@@ -42,7 +42,7 @@ Compared with the simpler eigenvalue problem, the generalized form allows the co
 
 \
 
-#section-subheading("2", "Boundary Conditions")
+#section-subheading("2", "Boundary Conditions", target: <toc-a2-06-boundary-conditions>)
 
 In addition to satisfying the differential equation, the solution must satisfy two boundary conditions, one at each endpoint of the interval.
 
@@ -220,7 +220,7 @@ $ y'(1) = 0, quad y(e) = 0 $
 
 #pagebreak()
 
-#section-subheading("4", "General Solution Procedure")
+#section-subheading("4", "General Solution Procedure", target: <toc-a2-06-procedure>)
 
 The specific method used to solve a generalized eigenvalue problem depends on the form of its differential equation. However, the general approach remains the same: find the values of $lambda$ for which a non-trivial solution satisfies both the differential equation and its boundary conditions.
 

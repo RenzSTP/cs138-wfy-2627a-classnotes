@@ -73,20 +73,7 @@
 ]
 
 
-#let table_of_contents-subitem(title, page) = {
-  grid(
-    columns: (auto, 1fr, auto),
-    column-gutter: 0.5em,
-
-    [#h(1em) #title],
-    box(
-      width: 100%,
-      clip: true,
-      repeat[.]
-    ),
-    [#page],
-  )
-}
+#import "assets.typ": toc-entry
 
 /// END STYLING
 
@@ -124,28 +111,27 @@
   
   #v(1em)
   
-  #pagebreak()
-  
-  #line(length: 100%)
+]
+
+#line(length: 100%)
   #text(size: 16pt, weight: "bold")[Contents]
   #v(-0.25em)
 
   
   #text(weight: "bold")[I. Methods for Approximating Eigenvalues]
-  #table_of_contents-subitem[Power Method][83]
-  #table_of_contents-subitem[Normalized Power Method][87]
-  #table_of_contents-subitem[Inverse Power Method][91]
-  #table_of_contents-subitem[Shifted Inverse Power Method][95]
-  #table_of_contents-subitem[Gershgorin Circle Theorem][98]
-  #table_of_contents-subitem[Rayleigh's Equation][101]
-  #table_of_contents-subitem[QR Factorization][105]
+  #toc-entry(<toc-a1-eigenvalues-power>)[Power Method]
+  #toc-entry(<toc-a1-eigenvalues-normalized-power>)[Normalized Power Method]
+  #toc-entry(<toc-a1-eigenvalues-inverse-power>)[Inverse Power Method]
+  #toc-entry(<toc-a1-eigenvalues-shifted-power>)[Shifted Inverse Power Method]
+  #toc-entry(<toc-a1-eigenvalues-gershgorin>)[Gershgorin Circle Theorem]
+  #toc-entry(<toc-a1-eigenvalues-rayleigh>)[Rayleigh’s Quotient]
+  #toc-entry(<toc-a1-eigenvalues-qr>)[QR Factorization]
   #text(weight: "bold")[II. Miscellaneous]
-  #table_of_contents-subitem[Contributions][108]
+  #toc-entry(<toc-a1-eigenvalues-contributions>)[Contributions]
 
   
   
-  // #pagebreak()
-]
+#pagebreak(weak: true)
 // END TITLE PAGE
 
 
@@ -155,6 +141,7 @@
 
 
 #show: notes.with(
+  target: <toc-a1-eigenvalues-power>,
   title: [The Power Method],
   subtitle: [ Arc 4 · Part 1 · Dominant Eigenvalues and the like],
 )
@@ -311,6 +298,7 @@ Also note that $norm(y^((k)))_oo$ grew from $1$ to over $4000$ in just five step
 
 #pagebreak()
 #show: notes.with(
+  target: <toc-a1-eigenvalues-normalized-power>,
   title: [The Normalized Power Method],
   subtitle: [Arc 4 · Part 2 · Rescaling per Iteration],
 )
@@ -497,6 +485,7 @@ Since the Normalized Power Method is _still_ essentially just the Power Method, 
 
 
 #show: notes.with(
+  target: <toc-a1-eigenvalues-inverse-power>,
   title: [The Inverse Power Method],
   subtitle: [ Arc 4 · Part 3 · Smallest-magnitude eigenvalue],
 )
@@ -794,6 +783,7 @@ would approach $lambda = 4$.
 #pagebreak()
 
 #show: notes.with(
+  target: <toc-a1-eigenvalues-shifted-power>,
   title: [The Shifted Inverse Power Method],
   subtitle: [Arc 4 · Part 4 · Targeting an eigenvalue closest to chosen $sigma$],
 )
@@ -980,6 +970,7 @@ From the example above, the shift $sigma$ is already provided, but there are dif
 
 #pagebreak()
 #show: notes.with(
+  target: <toc-a1-eigenvalues-gershgorin>,
   title: [Gershgorin Circle Theorem],
   subtitle: [ Arc 4 · Part 5 · Bounding Eigenvalues],
 )
@@ -1067,6 +1058,7 @@ All true eigenvalues indeed lie within the union of the three discs.
 
 #pagebreak()
 #show: notes.with(
+  target: <toc-a1-eigenvalues-rayleigh>,
   title: [Rayleigh's Quotient],
   subtitle: [ Arc 4 · Part 6 · The Scalar Estimate for eigenvalues],
 )
@@ -1207,6 +1199,7 @@ We use Rayleigh's Quotient to speed up the convergence of a symmetric matrix, bu
 
 #pagebreak()
 #show: notes.with(
+  target: <toc-a1-eigenvalues-qr>,
   title: [QR Factorization],
   subtitle: [ Arc 4 · Part 7 · Orthogonal Decomposition],
 )
@@ -1352,7 +1345,7 @@ This is a *similarity transformation*, meaning $A^(k+1)$ and $A^k$ share the sam
 Burden, R.L. and Faires, J.D. (2010) Numerical Analysis. 9th Edition, Brooks/Cole, Cengage Learning, Boston.
 #pagebreak()
 
-= Contribution Log
+= Contribution Log <toc-a1-eigenvalues-contributions>
 
 #table(
   columns: (auto, 1fr),

@@ -42,6 +42,7 @@
 )
 
 #show: notes.with(
+  target: <toc-a2-06-eigenvalue-bvps>,
   title: [Eigenvalue BVPs],
 )
 

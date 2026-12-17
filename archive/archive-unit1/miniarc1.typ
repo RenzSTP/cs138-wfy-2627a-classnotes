@@ -84,20 +84,7 @@
 #show title: set align(center)
 #show title: set text(size: 48pt)
 
-#let table_of_contents-subitem(title, page) = {
-  grid(
-    columns: (auto, 1fr, auto),
-    column-gutter: 0.5em,
-
-    [#h(1em) #title],
-    box(
-      width: 100%,
-      clip: true,
-      repeat[.]
-    ),
-    [#page],
-  )
-}
+#import "assets.typ": toc-entry
 
 /// END STYLING
 
@@ -138,34 +125,35 @@
   ]
   
 
-  #pagebreak()
-  #line(length: 100%)
+]
+
+#line(length: 100%)
   #text(size: 16pt, weight: "bold")[Contents]
   #v(0.25em)
   
   #text(weight: "bold")[I. Introduction]
-  #table_of_contents-subitem[Systems of Algebraic Linear Equations][3]
-  #table_of_contents-subitem[Matrix and Vector Representation][4]
-  #table_of_contents-subitem[Existence and Uniqueness of Solutions][4]
-  #table_of_contents-subitem[Fundamentals of Vector Norms][5]
-  #table_of_contents-subitem[Matrix Conditioning and Error Analysis][7]
+  #toc-entry(<toc-a1-direct-systems>)[Systems of Algebraic Linear Equations]
+  #toc-entry(<toc-a1-direct-matrix-form>)[Matrix and Vector Representation]
+  #toc-entry(<toc-a1-direct-existence>)[Existence and Uniqueness of Solutions]
+  #toc-entry(<toc-a1-direct-norms>)[Fundamentals of Vector Norms]
+  #toc-entry(<toc-a1-direct-conditioning>)[Matrix Conditioning and Error Analysis]
   
   #v(0.5em)
   
   #text(weight: "bold")[II. Direct Methods for Systems of Linear Equations]
-  #table_of_contents-subitem[Introduction to Direct Methods][10]
-  #table_of_contents-subitem[Elementary Row Operations][10]
-  #table_of_contents-subitem[Gaussian Elimination][11]
-  #table_of_contents-subitem[Gauss-Jordan Elimination][12]
-  #table_of_contents-subitem[Pivoting Strategies for Gaussian Elimination][14]
+  #toc-entry(<toc-a1-direct-direct-methods>)[Introduction to Direct Methods]
+  #toc-entry(<toc-a1-direct-row-operations>)[Elementary Row Operations]
+  #toc-entry(<toc-a1-direct-gaussian>)[Gaussian Elimination]
+  #toc-entry(<toc-a1-direct-gauss-jordan>)[Gauss-Jordan Elimination]
+  #toc-entry(<toc-a1-direct-pivoting>)[Pivoting Strategies for Gaussian Elimination]
   
   #v(0.5em)
   
   #text(weight: "bold")[III. End Matter]
-  #table_of_contents-subitem[Contribution Log][24]
-  #table_of_contents-subitem[References][25]
+  #toc-entry(<toc-a1-direct-contributions>)[Contribution Log]
+  #toc-entry(<toc-a1-direct-references>)[References]
 
-]
+#pagebreak(weak: true)
 // END TITLE PAGE
 
 // ============================================================
@@ -184,7 +172,7 @@ This sub-arc (POTW1) covers the foundations and direct methods used for solving 
 
 = Lecture 0: Introduction to Systems of Linear Equations (SLEs)
 
-== Systems of Algebraic Linear Equations
+== Systems of Algebraic Linear Equations <toc-a1-direct-systems>
 === Algebraic Standard Form
 #definition(title: "Linear Equation")[
   A *linear equation* in the variables $x_1, dots, x_n$ (degree of 1) is written in the form:
@@ -233,7 +221,7 @@ This sub-arc (POTW1) covers the foundations and direct methods used for solving 
   A system is classified as *consistent* if it has a solution (one or infinitely many) and *inconsistent* if it has none.
 ]
 
-=== Matrix and Vector Representation
+=== Matrix and Vector Representation <toc-a1-direct-matrix-form>
 The essential information of a linear system can be compactly recorded in a rectangular array called a matrix, which simplifies calculations and provides a useful representation for computational purposes.
 
 $ mat(delim: "[",
@@ -276,7 +264,7 @@ This is often expressed more simply as the matrix equation: $A x = b$.
   ) $
 ]
 
-=== Existence and Uniqueness of Solutions
+=== Existence and Uniqueness of Solutions <toc-a1-direct-existence>
 To determine the nature of the solution set for a particular linear system, we must ask two fundamental questions:
 1. Is the system consistent; that is, does at least one solution exist?
 2. If a solution exists, is it the only one; that is, is the solution unique?
@@ -306,7 +294,7 @@ To determine the nature of the solution set for a particular linear system, we m
   - *Inconsistent (No Solution):* The row operations result in a built-in contradiction, such as a row translating to $0 = 15$. Because $0x_1 + 0x_2 + 0x_3 = 15$ is never true, no values satisfy the system.
 ]
 
-== Fundamentals of Vector Norms
+== Fundamentals of Vector Norms <toc-a1-direct-norms>
   
     In $RR^n$, a vector norm is a function that maps a vector to a real non-negative value, representing "length" or "magnitude".
     A vector norm is a function 
@@ -389,7 +377,7 @@ A natural or induced matrix norm is derived directly form a corresponding vector
   ]
 )
 
-== Matrix Conditioning and Error Analysis
+== Matrix Conditioning and Error Analysis <toc-a1-direct-conditioning>
 
 There are SLEs $bold(A)arrow(x) = arrow(b)$ where the residual vector's norm $||arrow(r)||$ grows very slowly relative to $||arrow(x)-tilde(x)||$. Take the following SLE. For example:
 $
@@ -489,7 +477,7 @@ which is what we wanted to show.
 // ============================================================
 = Lecture 1: Gaussian Elimination, Gauss-Jordan Reduction, Pivoting Strategies
 
-== Introduction to Direct Methods
+== Introduction to Direct Methods <toc-a1-direct-direct-methods>
 Solving systems of linear equations of the form $A x = b$ can be done directly or iteratively. Direct methods are ways to theoretically give the exact solution to the system in a finite number of steps.
 #footnote[Burden & Faires, Numerical Analysis, 9th ed., Sec. 6 “Direct Methods for Solving Linear Equations,” pp. 358]
 The following are some examples of direct methods and how they manipulate $A x = b$ into a form that is easier to obtain a solution from:
@@ -507,7 +495,7 @@ The following are some examples of direct methods and how they manipulate $A x =
 
 To transform these matrices without changing the system's original solution, direct methods rely on elementary row operations to simplify them.
 
-== Elementary Row Operations
+== Elementary Row Operations <toc-a1-direct-row-operations>
 When dealing with systems of linear equations, we use a sequence of elementary row operations to systematically transform them into a new linear system that is more easily solved whilst maintaining the same solution.
 #footnote[Burden & Faires, Numerical Analysis, 9th ed., Sec. 6.1 “Linear Systems of Equations,” p. 358]
 
@@ -524,7 +512,7 @@ While elementary row operations don't affect the solution of a linear system, th
 - *EO2:* Multiplies $det(A)$ by the non-zero constant $c$
 - *EO3:* Leaves $det(A)$ unchanged
 
-== Gaussian Elimination
+== Gaussian Elimination <toc-a1-direct-gaussian>
 The Gaussian Elimination method involves converting the augmented matrix $[A | b]$ into an upper triangular matrix $[U | c]$ using elementary row operations. This process involves two phases for conversion:
 
 1. *Elimination Phase* for converting the matrix into its upper triangular form.
@@ -639,7 +627,7 @@ Combining both the elimination and back substitution phases, the complete proced
      - For $i = n - 1, n - 2, ..., 1$:
        $ x_i = 1 / a_(i i) (c_i - sum_(j=i+1)^n a_(i j) x_j) $
 ]
-== Gauss-Jordan Elimination
+== Gauss-Jordan Elimination <toc-a1-direct-gauss-jordan>
 Gauss-Jordan elimination serves as an extension to the aforementioned Gaussian elimination; however, instead of stopping at some $[U | c]$, we continue to eliminate the upper triangular matrix to leave an identity matrix $[I | x]$ using elementary row operations.
 
 Gauss-Jordan utilizes both forward elimination to obtain $[U | c]$ from $[A | b]$, then performing backward elimination to obtain $[I | x]$ from $[U | c]$ 
@@ -725,7 +713,7 @@ Therefore, we may conclude the differences of Gaussian Elimination and Gauss-Jor
 // PIVOTING STRATEGIES
 // ============================================================
 
-== Pivoting Strategies for Gaussian Elimination
+== Pivoting Strategies for Gaussian Elimination <toc-a1-direct-pivoting>
 
 
 // ============================================================
@@ -1416,7 +1404,7 @@ each candidate with the scale of its corresponding row.
 // ============================================================
 // 5. INDIVIDUAL CONTRIBUTION LOG
 // ============================================================
-= Contribution Log
+= Contribution Log <toc-a1-direct-contributions>
 
 #table(
   columns: (auto, 1fr),
@@ -1436,7 +1424,7 @@ each candidate with the scale of its corresponding row.
 // ============================================================
 // REFERENCES
 // ============================================================
-= References
+= References <toc-a1-direct-references>
 
 + Burden and Faires. _Numerical Analysis_.
 + Edwards, Penney, and Calvis. _Differential Equations and Boundary Value Problems_.

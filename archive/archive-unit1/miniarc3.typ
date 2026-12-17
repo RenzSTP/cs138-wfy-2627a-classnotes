@@ -13,20 +13,7 @@
 #let lightgray = rgb("#F2F2F2")
 #let midgray = rgb("#888888")
 
-#let table_of_contents-subitem(title, page) = {
-  grid(
-    columns: (auto, 1fr, auto),
-    column-gutter: 0.5em,
-
-    [#h(1em) #title],
-    box(
-      width: 100%,
-      clip: true,
-      repeat[.]
-    ),
-    [#page],
-  )
-}
+#import "assets.typ": toc-entry
 
 /// END STYLING
 
@@ -64,50 +51,33 @@
 
 
   #v(1em)
-
+]
 
   #line(length: 100%)
   #text(size: 16pt, weight: "bold")[Contents]
   #v(0.25em)
-  #text(weight: "bold")[I. Overview]
+  #toc-entry(<toc-a1-iterative-overview>, indent: 0pt)[*I. Overview*]
 
   #v(0.5em)
 
   #text(weight: "bold")[II. Lecture 4: Jacobi, Gauss-Seidel, Overrelaxation]
-  #table_of_contents-subitem[Setup and Notation][
-    #context counter(page).at(<lec4_setup>).first()
-  ]
-  #table_of_contents-subitem[Jacobi Method][
-    #context counter(page).at(<lec4_jacobi>).first()
-  ]
-  #table_of_contents-subitem[Gauss-Seidel Method][
-    #context counter(page).at(<lec4_gauss>).first()
-  ]
-  #table_of_contents-subitem[Successive Over-relaxation][
-    #context counter(page).at(<lec4_sor>).first()
-  ]
+  #toc-entry(<lec4_setup>)[Setup and Notation]
+  #toc-entry(<lec4_jacobi>)[Jacobi Method]
+  #toc-entry(<lec4_gauss>)[Gauss-Seidel Method]
+  #toc-entry(<lec4_sor>)[Successive Over-relaxation]
 
   #v(0.5em)
 
   #text(weight: "bold")[III. Lecture 5: Matrix Formulation, Iterative Refinement]
-  #table_of_contents-subitem[Iterative Refinement][
-    #context counter(page).at(<lec5_refine>).first()
-  ]
-  #table_of_contents-subitem[Notes on Convergence][
-    #context counter(page).at(<lec5_noc>).first()
-  ]
+  #toc-entry(<lec5_refine>)[Iterative Refinement]
+  #toc-entry(<lec5_noc>)[Notes on Convergence]
 
   #v(0.5em)
 
   #text(weight: "bold")[IV. Miscellaneous]
-  #table_of_contents-subitem[Contributions][
-    #context counter(page).at(<miniarc3_contrib>).first()
-  ]
-  #table_of_contents-subitem[References][
-    #context counter(page).at(<miniarc3_ref>).first()
-  ]
-  #pagebreak()
-]
+  #toc-entry(<miniarc3_contrib>)[Contributions]
+  #toc-entry(<miniarc3_ref>)[References]
+  #pagebreak(weak: true)
 // END TITLE PAGE
 
 #let definition(title: none, body) = block(
@@ -166,7 +136,7 @@
 // ============================================================
 // 1. OVERVIEW
 // ============================================================
-= Overview
+= Overview <toc-a1-iterative-overview>
 
 This sub-arc (POTW 3) covers *Iterative Methods* for solving systems of
 linear equations: Jacobi, Gauss-Seidel, Successive Overrelaxation, and Iterative Refinement.
@@ -176,8 +146,7 @@ linear equations: Jacobi, Gauss-Seidel, Successive Overrelaxation, and Iterative
 // ============================================================
 = Lecture 4: Jacobi, Gauss-Seidel, Overrelaxation 
 
-<lec4_setup>
-== Setup and Notation 
+== Setup and Notation <lec4_setup>
 
 Consider the system of linear equations
 $ A x = b, $

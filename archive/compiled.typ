@@ -1,8 +1,8 @@
 #set document(title: [CS 138 Class Notes and Contributions])
+#set page(numbering: "1", number-align: top + right)
 
 #let start-arc() = [
   #pagebreak(weak: true)
-  #counter(page).update(1)
   #counter(math.equation).update(0)
   #counter(figure.where(kind: image)).update(0)
   #counter(figure.where(kind: table)).update(0)

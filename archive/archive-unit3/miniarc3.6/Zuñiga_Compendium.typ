@@ -1,7 +1,7 @@
 #import "../assets.typ": *
 
 #set page(
-  header: [CS 138 / Numerical Methods for PDEs],
+  header: numbered-header[CS 138 / Numerical Methods for PDEs],
   numbering: "1",
 )
 

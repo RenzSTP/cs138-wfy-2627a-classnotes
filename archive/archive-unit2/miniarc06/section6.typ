@@ -43,7 +43,7 @@ y'' &= sum_(n=2)^oo n(n+1) a_n x^(n-2)\
 y'' &= sum_(n=0)^oo (n+2)(n+1)a_(n+2)x^n
 $
 
-== Taylor and Maclaurin Series
+== Taylor and Maclaurin Series <toc-a2-06-taylor-maclaurin>
 
 #definition(name: "Taylor and Maclaurin series")[
   The _Taylor series_ of $f$ about $x_0$ is
@@ -60,7 +60,7 @@ $
     ln(1 + x) &= sum_(n=0)^oo (-1)^n x^(n+1) / (n+1) = x - x^2 / 2 + x^3 / 3 - dots.c &&(|x| < 1) $
 ]]
 
-== Solving an ODE by Power Series
+== Solving an ODE by Power Series <toc-a2-06-power-series-solution>
 
 #algorithm(name: "Power Series solution")[
   + Substitute $y = sum a_n x^n$ and the formulas for $y'$, $y''$ into the ODE.

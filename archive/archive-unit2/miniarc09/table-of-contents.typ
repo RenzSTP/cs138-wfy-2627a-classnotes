@@ -15,20 +15,7 @@
 #show title: set align(center)
 #show title: set text(size: 48pt)
 
-#let table_of_contents-subitem(title, page) = {
-  grid(
-    columns: (auto, 1fr, auto),
-    column-gutter: 0.5em,
-
-    [#h(1em) #title],
-    box(
-      width: 100%,
-      clip: true,
-      repeat[.]
-    ),
-    [#page],
-  )
-}
+#import "../assets.typ": toc-entry
 
 /// END STYLING
 
@@ -40,23 +27,23 @@
 
   // SECTION 1
   #text(weight: "bold")[I. Collocation method]
-  #table_of_contents-subitem[Overview][3]
-  #table_of_contents-subitem[Basis Functions][4]
+  #toc-entry(<toc-a2-09-overview>)[Overview]
+  #toc-entry(<toc-a2-09-basis-functions>)[Basis Functions]
   
   #v(0.5em)
 
   // SECTION 2
   #text(weight: "bold")[II. Linear Collocation]
-  #table_of_contents-subitem[Solution][8]
-  #table_of_contents-subitem[Choice of Points][10]
-  #table_of_contents-subitem[Examples][9]
+  #toc-entry(<toc-a2-09-solution>)[Solution]
+  #toc-entry(<toc-a2-09-points>)[Choice of Points]
+  #toc-entry(<toc-a2-09-examples>)[Examples]
   
   #v(0.5em)
 
     // SECTION 2
   #text(weight: "bold")[III. Miscellaneous]
-  #table_of_contents-subitem[Contribution Log][10]
-  #table_of_contents-subitem[References][10]
+  #toc-entry(<toc-a2-09-contributions>)[Contribution Log]
+  #toc-entry(<toc-a2-09-references>)[References]
   
   #v(0.5em)
 

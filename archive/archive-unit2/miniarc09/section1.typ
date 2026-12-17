@@ -29,7 +29,7 @@
 
 // SECTION SUBHEADER1
 
-#section-subheading("1", "Introduction")
+#section-subheading("1", "Introduction", target: <toc-a2-09-overview>)
 #v(0.5em)
 
 // Utility functions
@@ -97,7 +97,7 @@ true solution.
 
 
 // SECTION SUBHEADER2
-#section-subheading("2", "Basis functions")
+#section-subheading("2", "Basis functions", target: <toc-a2-09-basis-functions>)
 
 Different types of functions can be used as the basis
 functions for the collocation method. For example, one could

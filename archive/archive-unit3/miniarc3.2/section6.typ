@@ -20,6 +20,7 @@
 
 // SECTION HEADER
 #show: notes.with(
+  target: <toc-a3-2-connection-to-pdes>,
   title: [Section 6: Connection to PDEs],
 )
 

@@ -24,7 +24,7 @@
   title: [Miscellaneous],
 )
 
-#section-subheading("1", "Contribution Log")
+#section-subheading("1", "Contribution Log", target: <toc-a2-07-contributions>)
 
 #table(
   columns: (auto, 1fr),
@@ -50,5 +50,5 @@
 )
 \
 
-#section-subheading("2", "References")
+#section-subheading("2", "References", target: <toc-a2-07-references>)
 + Burden and Faires. _Numerical Analysis_.

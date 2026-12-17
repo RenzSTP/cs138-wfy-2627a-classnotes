@@ -54,7 +54,7 @@ vectors.
 \
 
 // SECTION SUBHEADER2
-#section-subheading("2", "The Sturm–Liouville equation")
+#section-subheading("2", "The Sturm–Liouville equation", target: <toc-a2-06-sturm-liouville-equation>)
 #h(2em) // fix indent for 1st paragraph
 Consider the generalized second-order boundary value problem
 
@@ -164,7 +164,7 @@ Rewrite the following equation in Sturm–Liouville form:
 \
 
 // SECTION SUBHEADER5
-#section-subheading("5", "Sturm–Liouville Theorem")
+#section-subheading("5", "Sturm–Liouville Theorem", target: <toc-a2-06-sturm-liouville-theorem>)
 #h(2em) // fix indent for 1st paragraph
 For a *regular* problem on a finite interval, with sufficiently smooth
 coefficients, $p(x) > 0$, $r(x) > 0$, and suitable homogeneous separated

@@ -151,13 +151,30 @@
 
 #let note(body, name: none) = notes-box(body, name: notes-tag("Note", name))
 
-#let notes(body, title: none, subtitle: none) = {
+// Resolve each contents entry against the current layout, including PDF link targets.
+#let toc-entry(target, title, through: none, indent: 1em) = context {
+  let destination = locate(target)
+  let first = counter(page).at(destination).first()
+  let last = if through == none { first } else { counter(page).at(through).first() }
+  let pages = if first == last { str(first) } else { str(first) + "-" + str(last) }
+  grid(
+    columns: (auto, 1fr, auto),
+    column-gutter: 0.5em,
+    [#h(indent)#link(destination, title)],
+    box(width: 100%, clip: true, repeat[.]),
+    link(destination, pages),
+  )
+}
+
+#let toc-anchor(target) = if target != none [#metadata(none)#target]
+
+#let notes(body, title: none, subtitle: none, target: none) = {
   if title != none {
     block(
       width: 100%,
       stroke: (bottom: 2pt + black),
       inset: (bottom: 7pt),
-      text(size: 1.7em, weight: "bold", title),
+      text(size: 1.7em, weight: "bold")[#toc-anchor(target)#title],
     )
     if subtitle != none {
       block(above: 3pt, text(size: 0.95em, fill: notes-muted, subtitle))
@@ -197,7 +214,7 @@
 
 
 // class notes stylng
-#let section-subheading(number, title) = {
+#let section-subheading(number, title, target: none) = {
   v(0.75em)
   block(
     width: 100%,
@@ -205,15 +222,15 @@
     below: 0pt,
   )[
     #set par(first-line-indent: 0pt)
-    #text(size: 18pt, weight: "bold")[#number. #title]
+    #text(size: 18pt, weight: "bold")[#toc-anchor(target)#number. #title]
   ]
   v(0.75em)
 }
 
-#let section-emphasis(title) = {
+#let section-emphasis(title, target: none) = {
   set par(first-line-indent: 0pt)
   v(1.0em)
-  text(size: 1.2em, weight: "bold", title)
+  text(size: 1.2em, weight: "bold")[#toc-anchor(target)#title]
   v(-0.5em)
 }
 

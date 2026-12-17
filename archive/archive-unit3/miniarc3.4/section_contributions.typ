@@ -25,6 +25,7 @@
 
 // SECTION HEADER
 #show: notes.with(
+  target: <toc-a3-4-contributions>,
   title: [Contribution log], 
 )
 

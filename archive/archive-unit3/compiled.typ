@@ -1,3 +1,5 @@
+#set page(numbering: "1", number-align: top + right)
+
 // MINI-ARC 3.1
 #include "miniarc3.1/main.typ"
 

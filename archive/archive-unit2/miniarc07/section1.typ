@@ -26,7 +26,7 @@
 
 // SECTION SUBHEADER1
 
-#section-subheading("1", "Problem")
+#section-subheading("1", "Problem", target: <toc-a2-07-linear-problem>)
 #h(2em) // fix indent for 1st paragraph
 Given your Dirichlet Boundary Condition (DBC) and an ODE, how do we find the solution to the ODE?
 
@@ -38,7 +38,7 @@ So, we need to make smart guesses for $y'(a)$.
 
 \ 
 // SECTION SUBHEADER2
-#section-subheading("2", "Definition")
+#section-subheading("2", "Definition", target: <toc-a2-07-definition>)
 #h(2em) // fix indent for 1st paragraph
 
 #definition(name: "Linear Shooting Method")[
@@ -68,11 +68,11 @@ So, we need to make smart guesses for $y'(a)$.
   #align(right)[
     _Burden & Faires, 2011. (Corollary 11.2)_
   ]
-] 
+] <toc-a2-07-existence-and-uniqueness>
 
 #pagebreak()
 // SECTION SUBHEADER3
-#section-subheading("3", "Linear Shooting Method Proof")
+#section-subheading("3", "Linear Shooting Method Proof", target: <toc-a2-07-linear-proof>)
 
 The following proof's ideas were taken from Burden and Faires (2011) pp. 673-674: 
 
@@ -121,7 +121,7 @@ Therefore, this is a correct solution. This proof is once again from Burden and 
 
 \
 // SECTION SUBHEADER4
-#section-subheading("4", "Process")
+#section-subheading("4", "Process", target: <toc-a2-07-linear-steps>)
 #h(2em)
 The linear shooting method approximates the solution of a linear boundary value problem by constructing two initial value problems (IVPs), solving them numerically, and combining their solutions to satisfy the boundary conditions.
 
@@ -214,7 +214,7 @@ where $w_(1,i)$ approximates $y(x_i)$, while $w_(2,i)$ approximates $y'(x_i)$.
 // SECTION SUBHEADER5
 \
 #section-subheading("5", "Worked Example")
-#section-emphasis("5.1 Linear Shooting Method Using Euler's Method")
+#section-emphasis("5.1 Linear Shooting Method Using Euler's Method", target: <toc-a2-07-euler-example>)
 
 #example(number: "1")[
   Use the *linear shooting method* with Euler's method and step size $h = 0.25$ to approximate the solution of the boundary value problem
@@ -434,7 +434,7 @@ Both boundary conditions are satisfied by the numerical approximation, up to rou
 _Although the shooting correction enforces the boundary conditions, the numerical approximation is not necessarily the exact solution of the differential equation. Euler's method still introduces discretization error._
 
 // using the same subheading for now, for consistency
-#section-emphasis("5.2 Linear Shooting Method Using Fourth Order Runge-Kutta (RK4)")
+#section-emphasis("5.2 Linear Shooting Method Using Fourth Order Runge-Kutta (RK4)", target: <toc-a2-07-rk4-example>)
 
 #h(-2em)Solve the same problem as in 5.1, but use a different approximation. 
 

@@ -26,8 +26,7 @@
 
 // SECTION SUBHEADER1
 
-#section-subheading("1", "Overview")
-<hyperbolic-overview>
+#section-subheading("1", "Overview", target: <hyperbolic-overview>)
 
 #h(2em) // fix indent for 1st paragraph
 The hyperbolic partial differential equation is one of the three main classifications of second-order linear PDEs. Given the general form of a second-order PDE

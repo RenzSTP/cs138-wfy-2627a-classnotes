@@ -37,7 +37,7 @@ Using standard series methods for this equation would not be possible since they
 
 \
 // SECTION SUBHEADER2
-#section-subheading("1", "Cauchy-Euler Substitution")
+#section-subheading("1", "Cauchy-Euler Substitution", target: <toc-a2-06-cauchy-euler>)
 
 Given the ODE  
 $ a x^2 y'' + b x y' + c y = 0  $

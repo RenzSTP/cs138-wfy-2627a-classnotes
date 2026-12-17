@@ -15,20 +15,7 @@
 #show title: set align(center)
 #show title: set text(size: 48pt)
 
-#let table_of_contents-subitem(title, page) = {
-  grid(
-    columns: (auto, 1fr, auto),
-    column-gutter: 0.5em,
-
-    [#h(1em) #title],
-    box(
-      width: 100%,
-      clip: true,
-      repeat[.]
-    ),
-    [#page],
-  )
-}
+#import "../assets.typ": toc-entry
 
 /// END STYLING
 
@@ -40,18 +27,18 @@
 
   // SECTION 1
   #text(weight: "bold")[I. Nonlinear FDA: Detour]
-  #table_of_contents-subitem[Overview][3]
-  #table_of_contents-subitem[Jacobian][3]
-  #table_of_contents-subitem[Newton Linearization][3]
-  #table_of_contents-subitem[Newton's Method for Systems of Nonlinear Equations][4]
+  #toc-entry(<toc-a2-10-overview>)[Overview]
+  #toc-entry(<toc-a2-10-jacobian>)[Jacobian]
+  #toc-entry(<toc-a2-10-linearization>)[Newton Linearization]
+  #toc-entry(<toc-a2-10-newton-systems>)[Newton's Method for Systems of Nonlinear Equations]
 
 
   #v(0.5em)
 
   // SECTION 2
   #text(weight: "bold")[II. Nonlinear FDA: The Solution]
-  #table_of_contents-subitem[The Algorithm][6]
-  #table_of_contents-subitem[Worked Examples][6]
+  #toc-entry(<toc-a2-10-algorithm>)[The Algorithm]
+  #toc-entry(<toc-a2-10-examples>)[Worked Examples]
   
   #v(0.5em)
 
@@ -60,8 +47,8 @@
   
   // SECTION END
   #text(weight: "bold")[III. Miscellaneous]
-  #table_of_contents-subitem[Contribution Log][24]
-  #table_of_contents-subitem[References][25]
+  #toc-entry(<toc-a2-10-contributions>)[Contribution Log]
+  #toc-entry(<toc-a2-10-references>)[References]
 
 
 // END TITLE PAGE

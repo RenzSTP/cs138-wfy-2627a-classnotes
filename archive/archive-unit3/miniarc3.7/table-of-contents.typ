@@ -15,20 +15,7 @@
 #show title: set align(center)
 #show title: set text(size: 48pt)
 
-#let table_of_contents-subitem(title, page) = {
-  grid(
-    columns: (auto, 1fr, auto),
-    column-gutter: 0.5em,
-
-    [#h(1em) #title],
-    box(
-      width: 100%,
-      clip: true,
-      repeat[.]
-    ),
-    [#page],
-  )
-}
+#import "../assets.typ": toc-entry
 
 /// END STYLING
 
@@ -40,19 +27,19 @@
 
   // SECTION 1
   #text(weight: "bold")[I. Implicit Numerical Methods for PDEs]
-  #table_of_contents-subitem[Overview][3]
-  #table_of_contents-subitem[Backward-Time, Centered Space (BTCS) Scheme][3]
-  #table_of_contents-subitem[Crank–Nicolson Scheme][3]
-  #table_of_contents-subitem[Summary and Convergence][3]
-  #table_of_contents-subitem[Examples][3]
-  #table_of_contents-subitem[#h(1em) Worked Example: BTCS Stencil on a Space–Time Grid][3]
-  #table_of_contents-subitem[#h(1em) Worked Example: Crank–Nicolson Stencil on a Space–Time Grid][5]
+  #toc-entry(<toc-a3-7-overview>)[Overview]
+  #toc-entry(<toc-a3-7-btcs>)[Backward-Time, Centered Space (BTCS) Scheme]
+  #toc-entry(<toc-a3-7-crank-nicolson>)[Crank–Nicolson Scheme]
+  #toc-entry(<toc-a3-7-time-independent>)[Time-Independent PDEs]
+  #toc-entry(<toc-a3-7-worked-examples>)[Examples]
+  #toc-entry(<toc-a3-7-btcs-example>)[#h(1em) Worked Example: BTCS Stencil on a Space–Time Grid]
+  #toc-entry(<toc-a3-7-crank-nicolson-example>)[#h(1em) Worked Example: Crank–Nicolson Stencil on a Space–Time Grid]
 
   #v(0.5em)
 
   // SECTION END
   #text(weight: "bold")[II. Miscellaneous]
-  #table_of_contents-subitem[Contribution Log][7]
-  #table_of_contents-subitem[References][7]
+  #toc-entry(<toc-a3-7-contributions>)[Contribution Log]
+  #toc-entry(<toc-a3-7-references>)[References]
 
 // END TABLE OF CONTENTS

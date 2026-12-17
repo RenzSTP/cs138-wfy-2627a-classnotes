@@ -24,7 +24,7 @@
   title: [Miscellaneous],
 )
 
-#section-subheading("1", "Contribution Log")
+#section-subheading("1", "Contribution Log", target: <toc-a2-09-contributions>)
 #table(
   columns: (auto, 1fr),
   inset: 6pt,
@@ -45,6 +45,6 @@
 )
 
 \
-#section-subheading("2", "References")
+#section-subheading("2", "References", target: <toc-a2-09-references>)
 1. Heath, M. T. (2018). _Scientific computing: An introductory survey_. Society for Industrial and Applied Mathematics.
 2. Liaw, W. (2025, February 2). _Overfitting in human behavior_. William Liaw. [https://williamliaw.com/overfitting](https://williamliaw.com/overfitting)

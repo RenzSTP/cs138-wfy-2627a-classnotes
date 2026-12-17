@@ -23,7 +23,7 @@
   subtitle: [Arc 8 · Felix, Raphael Anton]
 )
 
-#section-subheading("1", "Central Difference and Truncation Error")
+#section-subheading("1", "Central Difference and Truncation Error", target: <toc-a2-08-richardson-central-difference>)
 #h(2em)
 The central difference method estimates $f'(x)$ from the function values at
 $x+h$ and $x-h$. Its leading truncation error is proportional to $h^2$.
@@ -54,7 +54,7 @@ $ D(h) = (f(x+h) - f(x-h))/(2h)
 Taking the exact derivative minus its approximation gives the signed error
 $ E(h) = f'(x) - D(h) = -c_2 h^2 + cal(O)(h^4). $
 
-#section-subheading("2", "Effect of Step Size and Error Cancellation")
+#section-subheading("2", "Effect of Step Size and Error Cancellation", target: <toc-a2-08-richardson-step-size>)
 #h(2em)
 Keep the evaluation point $x$ fixed and use half the step size. The
 denominator becomes $2(h/2) = h$.
@@ -74,10 +74,10 @@ $ 4D(h/2) - D(h) = (4-1)f'(x) + (4/4-1)c_2 h^2 + cal(O)(h^4)
   expansion above, then
   $ R(h) = (4D(h/2)-D(h))/3 = f'(x) + cal(O)(h^4). $
   The two centered differences use four function values in total, at
-  $x-h$, $x-h/2$, $x+h/2$, and $x+h$.
+  $x-h$, $x-h/2$, $x+h/2$, and $x+h$. #metadata(none) <toc-a2-08-richardson-step-size-end>
 ]
 
-#section-subheading("3", "Generalized Richardson Extrapolation")
+#section-subheading("3", "Generalized Richardson Extrapolation", target: <toc-a2-08-generalized-richardson>)
 #h(2em)
 If the leading error is proportional to $h^m$, halving $h$ scales that
 term by $1/2^m$. Let $L$ be the exact quantity, $A_(k)(h)$ the approximation
@@ -117,7 +117,7 @@ $h^4$ term and leaves an $cal(O)(h^6)$ error.
   The same idea also appears in numerical integration as Romberg integration.
 ]
 
-#section-subheading("4", "Worked Example: Approximating a Derivative")
+#section-subheading("4", "Worked Example: Approximating a Derivative", target: <toc-a2-08-richardson-example>)
 #h(2em)
 Consider $f(x) = e^x$. We approximate $f'(0)$ with $h = 0.20$ and $h/2 = 0.10$,
 then compare each approximation with the exact value $f'(0) = 1$.
@@ -140,7 +140,7 @@ then compare each approximation with the exact value $f'(0) = 1$.
       [Centered, $h = 0.10$], [$1.0016675002$], [$1.6675 times 10^(-3)$],
       [Richardson], [$0.9999966627$], [$3.3373 times 10^(-6)$],
     )
-  ]
+  ] #metadata(none) <toc-a2-08-richardson-example-end>
 ]
 
 #note[
@@ -179,7 +179,7 @@ then compare each approximation with the exact value $f'(0) = 1$.
 
 
 // SECTION SUBHEADER1
-#section-subheading("1", "General Form of the FDA")
+#section-subheading("1", "General Form of the FDA", target: <toc-a2-08-finite-difference-form>)
 #h(2em) // fix indent for 1st paragraph
 The Finite Difference Method solves boundary value problems (BVPs) by
 replacing derivatives with finite difference approximations at a set of
@@ -237,7 +237,7 @@ $ y'' + P(x) y' + Q(x) y = R(x), quad a <= x <= b, quad y(a) = alpha, quad y(b) 
 \
 
 // SECTION SUBHEADER2
-#section-subheading("2", "Worked Example: Central vs. Mixed Schemes")
+#section-subheading("2", "Worked Example: Central vs. Mixed Schemes", target: <toc-a2-08-finite-difference-examples>)
 #h(2em) 
 To see why central differences are preferred, consider the BVP
 
@@ -321,7 +321,7 @@ the boundaries.
   boundaries where forward/backward differences are used, reinforcing why
   the central difference formula from Theorem 1 is the standard choice.
   It is uniformly second-order accurate, while forward and backward
-  differences are only first-order accurate.
+  differences are only first-order accurate. #metadata(none) <toc-a2-08-finite-difference-examples-end>
 ]
 
 // STYLING PREAMBLE
@@ -351,7 +351,7 @@ the boundaries.
   subtitle: [Arc 8 · Lim, Gabrielle Kyros]
 )
 
-#section-subheading("1", "General FDA for Neumann Boundary Conditions")
+#section-subheading("1", "General FDA for Neumann Boundary Conditions", target: <toc-a2-08-neumann-general-form>)
 
 For the previous sections, we were given Dirichlet boundary conditions, where the exact values are given at the boundaries, i.e. $y_0 = alpha$ and $y_n = beta$. However, it is also possible that we only know the _derivatives_ at the boundaries. We define the Neumann boundary condition below:
 
@@ -404,7 +404,7 @@ $
 
 #pagebreak()
 
-#section-subheading("2", "Worked Example Using One-Sided Approximation")
+#section-subheading("2", "Worked Example Using One-Sided Approximation", target: <toc-a2-08-neumann-example>)
 
 #example(number: "1")[
   Consider the same BVP from the previous section:
@@ -481,7 +481,7 @@ $
   title: [Method of Fictitious Points],
   subtitle: [Arc 8 · Esquilona, Liana Estelle]
 )
-#section-subheading("1", "General Form of FDA using Method of Fictitious Points")
+#section-subheading("1", "General Form of FDA using Method of Fictitious Points", target: <toc-a2-08-fictitious-points-general-form>)
 Using forward difference for previous solutions of BVPs  can cause lower accuracy compared to using central difference. That is because forward difference has an error of $O(h)$ while central difference has an error of $O(h^2)$. Since it is not "possible" to do central difference on boundaries as they do not have values on both sides of the endpoints, we introduce fictitious points to fill-in the points temporarily. These are also called *ghost points* and must be eliminated using boundary conditions.
 
 #section-emphasis("General Equation and Boundary Conditions")
@@ -569,10 +569,10 @@ Then for every interior point, the central formulas are
 
 $ y'(x_i) approx (y_(i+1) - y_(i-1))/(2 h), quad quad y''(x_i) approx (y_(i-1) - 2 y_i + y_(i+1))/h^2. $
 
-Solve the SLE according to the central scheme of FDA.
+Solve the SLE according to the central scheme of FDA. #metadata(none) <toc-a2-08-fictitious-points-general-form-end>
 
 #h(2em)
-#section-subheading("2", "Worked Example for Method of Fictitious Points in Solving FDA with Neumann Boundary Conditions")
+#section-subheading("2", "Worked Example for Method of Fictitious Points in Solving FDA with Neumann Boundary Conditions", target: <toc-a2-08-fictitious-points-example>)
 #h(2em)
 
 Using FDA with 3 interior points, solve the BVP
@@ -616,5 +616,5 @@ $ mat(
 
 The solution of the system is approximately
 
-$ bold(y) approx mat(-4.908443; -4.436832; -4.020550; -3.661791; -3.369010). $
+$ bold(y) approx mat(-4.908443; -4.436832; -4.020550; -3.661791; -3.369010). $ #metadata(none) <toc-a2-08-fictitious-points-example-end>
 ]

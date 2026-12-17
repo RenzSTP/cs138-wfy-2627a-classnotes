@@ -1,7 +1,7 @@
 #import "../assets.typ": *
 
 #set page(
-  header: [CS 138 / Numerical methods for PDEs],
+  header: numbered-header[CS 138 / Numerical methods for PDEs],
   numbering: "1",
 )
 
@@ -36,7 +36,7 @@
 
 #let stencil-label(x, y, body) = place(top + left, dx: x, dy: y, body)
 
-#section-subheading(1, [Introduction])
+#section-subheading(1, [Introduction], target: <toc-a3-6-stability-introduction>)
 
 Time-dependent partial differential equations model physical processes that evolve across both space and time—such as *parabolic* PDEs (for example, the heat or diffusion equation, which describes dissipative processes evolving toward a steady state) and *hyperbolic* PDEs (for example, the wave equation, which describes conservative oscillatory processes that do not evolve toward a steady state).
 
@@ -52,7 +52,7 @@ For an explicit finite difference scheme to produce reliable approximations as t
 ]
 
 \
-#section-subheading(2, [Stability of the explicit FTCS scheme (heat equation)])
+#section-subheading(2, [Stability of the explicit FTCS scheme (heat equation)], target: <toc-a3-6-stability-ftcs>)
 
 Consider the one-dimensional heat equation on $0 <= x <= 1$, $t >= 0$:
 $ (partial u)/(partial t) = c (partial^2 u)/(partial x^2), quad c > 0, $
@@ -91,7 +91,7 @@ $ u_i^(k+1) = r u_(i-1)^k + (1 - 2r) u_i^k + r u_(i+1)^k, quad r = (c Delta t)/(
 *Computational cost of refining the grid.* Because $Delta t$ is bounded by $(Delta x)^2 slash (2c)$, halving the spatial step $Delta x$ to improve spatial accuracy requires dividing the time step $Delta t$ by $4$. Marching to the same final time $T$ therefore requires $4$ times as many time steps across twice as many spatial grid points—an $8$-fold increase in arithmetic work.
 
 \
-#section-subheading(3, [Stability of the explicit wave equation scheme])
+#section-subheading(3, [Stability of the explicit wave equation scheme], target: <toc-a3-6-stability-wave>)
 
 Consider the one-dimensional wave equation on $0 <= x <= 1$, $t >= 0$:
 $ (partial^2 u)/(partial t^2) = c (partial^2 u)/(partial x^2), quad c > 0, $
@@ -112,7 +112,7 @@ Replacing both $u_(t t)$ and $u_(x x)$ by centered differences yields an explici
 Unlike the heat equation's quadratic restriction $Delta t <= (Delta x)^2 slash (2c)$, the wave equation's stability bound scales *linearly* with $Delta x$: halving $Delta x$ only requires halving $Delta t$. When $q > 1$, the center weight $2 - 2q$ on row $t_k$ turns negative and the explicit iteration becomes unstable.
 
 \
-#section-subheading(4, [Summary])
+#section-subheading(4, [Summary], target: <toc-a3-6-stability-summary>)
 
 Both explicit schemes compute each new row directly from known values at earlier time levels without solving systems of linear equations (SLEs), subject to conditional stability restrictions on the time step $Delta t$:
 

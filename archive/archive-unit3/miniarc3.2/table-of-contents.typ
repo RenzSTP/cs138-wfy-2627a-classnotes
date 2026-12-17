@@ -15,20 +15,7 @@
 #show title: set align(center)
 #show title: set text(size: 48pt)
 
-#let table_of_contents-subitem(title, page) = {
-  grid(
-    columns: (auto, 1fr, auto),
-    column-gutter: 0.5em,
-
-    [#h(1em) #title],
-    box(
-      width: 100%,
-      clip: true,
-      repeat[.]
-    ),
-    [#page],
-  )
-}
+#import "../assets.typ": toc-entry
 
 /// END STYLING
 
@@ -40,43 +27,47 @@
 
   // SECTION 1
   #text(weight: "bold")[I. Introduction / Section 1]
-  #table_of_contents-subitem[Overview][3]
-  #table_of_contents-subitem[Motivating Problem][4]
+  #toc-entry(<toc-a3-2-overview>)[Overview]
+  #toc-entry(<toc-a3-2-motivating-problem>)[Motivating Problem]
   
   #v(0.5em)
 
   // SECTION 2
   #text(weight: "bold")[II. Sturm-Liouville Prerequisites]
-  #table_of_contents-subitem[Sturm-Liouville Form][10]
-  #table_of_contents-subitem[Achieving Sturm-Liouville Form][10]
-  #table_of_contents-subitem[Sturm-Liouville Properties][11]
+  #toc-entry(<toc-a3-2-prerequisites-form>)[Sturm-Liouville Form]
+  #toc-entry(<toc-a3-2-achieving-form>)[Achieving Sturm-Liouville Form]
+  #toc-entry(<toc-a3-2-form-properties>)[Sturm-Liouville Properties]
   
   #v(0.5em)
 
  // SECTION 3
   #text(weight: "bold")[III. Generalized Fourier Series]
-  #table_of_contents-subitem[Sturm-Liouville Form][10]
-  #table_of_contents-subitem[Piecewise Smoothness Assumption][10]
-  #table_of_contents-subitem[Derivation of Generalized Fourier Coefficients][11]
-  #table_of_contents-subitem[Relation to Sin and Cosine Series][11]
+  #toc-entry(<toc-a3-2-generalized-form>)[Sturm-Liouville Form]
+  #toc-entry(<toc-a3-2-smoothness>)[Piecewise Smoothness Assumptions]
+  #toc-entry(<toc-a3-2-coefficients>)[Derivation of Generalized Fourier Coefficients]
+  #toc-entry(<toc-a3-2-sine-cosine>)[Relation to Sin and Cosine Series]
 
 
 #v(0.5em)
 
  // SECTION 4
-  #text(weight: "bold")[III. Step-by-Step Procedure for Constructing a Generalized Fourier Series]
-  #table_of_contents-subitem[Determine the Eigenvalues and Eigenfunctions][10]
-  #table_of_contents-subitem[Compute the Weighted Inner Products][10]
-  #table_of_contents-subitem[Compute the Generalized Fourier Coefficients][11]
-  #table_of_contents-subitem[Construct the Generalized Fourier Series][11]
+  #text(weight: "bold")[IV. Step-by-Step Procedure for Constructing a Generalized Fourier Series]
+  #toc-entry(<toc-a3-2-eigenvalues>)[Determine the Eigenvalues and Eigenfunctions]
+  #toc-entry(<toc-a3-2-inner-products>)[Compute the Weighted Inner Products]
+  #toc-entry(<toc-a3-2-fourier-coefficients>)[Compute the Generalized Fourier Coefficients]
+  #toc-entry(<toc-a3-2-construction>)[Construct the Generalized Fourier Series]
 
 
 #v(0.5em)
   
   // SECTION END
-  #text(weight: "bold")[IV. Miscellaneous]
-  #table_of_contents-subitem[Contribution Log][24]
-  #table_of_contents-subitem[References][25]
+  #toc-entry(<toc-a3-2-worked-series>, indent: 0pt)[*V. Worked Example*]
+  #v(0.5em)
+  #toc-entry(<toc-a3-2-connection-to-pdes>, indent: 0pt)[*VI. Connection to PDEs*]
+  #v(0.5em)
+  #text(weight: "bold")[VII. Miscellaneous]
+  #toc-entry(<toc-a3-2-contributions>)[Contribution Log]
+  #toc-entry(<toc-a3-2-references>)[References]
 
 
 // END TITLE PAGE

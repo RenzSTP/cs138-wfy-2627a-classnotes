@@ -78,20 +78,7 @@
 
 
 
-#let table_of_contents-subitem(title, page) = {
-  grid(
-    columns: (auto, 1fr, auto),
-    column-gutter: 0.5em,
-
-    [#h(1em) #title],
-    box(
-      width: 100%,
-      clip: true,
-      repeat[.]
-    ),
-    [#page],
-  )
-}
+#import "../assets.typ": toc-entry
 
 /// END STYLING
 
@@ -103,22 +90,22 @@
 
   // SECTION 1
   #text(weight: "bold")[I. Introduction to Laplace Equation]
-  #table_of_contents-subitem[Overview][3]
-  #table_of_contents-subitem[Laplace Equation][3]
+  #toc-entry(<toc-a3-5-overview>)[Overview]
+  #toc-entry(<toc-a3-5-laplace-equation>)[Laplace Equation]
   
   #v(0.5em)
   
   // SECTION 1
   #text(weight: "bold")[II. Laplace Equation: Separation of Variables]
-  #table_of_contents-subitem[Separation of Variables][4]
-  #table_of_contents-subitem[Laplace Equation in a Rectangle][4]
-  #table_of_contents-subitem[Examples][6]
+  #toc-entry(<toc-a3-5-separation>)[Separation of Variables]
+  #toc-entry(<toc-a3-5-rectangle>)[Laplace Equation in a Rectangle]
+  #toc-entry(<toc-a3-5-examples>)[Examples]
   
   #v(0.5em)
   // SECTION END
   #text(weight: "bold")[III. Miscellaneous]
-  #table_of_contents-subitem[Contribution Log][11]
-  #table_of_contents-subitem[References][11]
+  #toc-entry(<toc-a3-5-contributions>)[Contribution Log]
+  #toc-entry(<toc-a3-5-references>)[References]
 
 // END TITLE PAGE
 
@@ -133,7 +120,7 @@
 
 // SECTION SUBHEADER1
 
-#section-subheading("1", "Overview")
+#section-subheading("1", "Overview", target: <toc-a3-5-overview>)
 #h(2em) // fix indent for 1st paragraph
 
 The Laplace equation is a homogeneous version of the Poisson Equation. It is commonly used to describe steady-state phenomena, such as heat distribution and electrostatic potential @burden2011.
@@ -165,7 +152,7 @@ A twice continuously differentiable function satisfying the Laplace equation is 
 
 
 // SECTION SUBHEADER2
-#section-subheading("2", "Laplace Equation")
+#section-subheading("2", "Laplace Equation", target: <toc-a3-5-laplace-equation>)
 #h(2em) // fix indent for 1st paragraph
 
 The Laplace equation is a second-order linear elliptical partial differential equation. It describes the equilibrium of a quantity within a given region. 
@@ -188,7 +175,7 @@ For rectangular domains, the Laplace equation can be solved analytically using s
 )
 \ 
 // SECTION SUBHEADER3
-#section-subheading("1", "Separation of Variables")
+#section-subheading("1", "Separation of Variables", target: <toc-a3-5-separation>)
 #h(2em) // fix indent for 1st paragraph
 
 The main idea is to separate the PDE into two ODEs and then apply the boundary conditions to construct the general solution.
@@ -225,7 +212,7 @@ where the coefficients $A, B, C, "and" D$ depend on the boundary conditions.
 
 \ \
 // SECTION SUBHEADER4
-#section-subheading("2", "Laplace Equation in a Rectangle ")
+#section-subheading("2", "Laplace Equation in a Rectangle ", target: <toc-a3-5-rectangle>)
 #h(2em) // fix indent for 1st paragraph
 
 When solving for the steady state of a quantity in a rectangle, such as $0 <= x <= L$, $0 <= y <= H$, this means that we have four boundary equations of one variable.
@@ -292,7 +279,7 @@ Because Laplace equation is linear, the sum of these solutions is also a valid s
 
 \ \
 // SECTION SUBHEADER5
-#section-subheading("3", "Examples")
+#section-subheading("3", "Examples", target: <toc-a3-5-examples>)
 #h(2em) // fix indent for 1st paragraph
 
 #example(number: 1)[
@@ -590,7 +577,7 @@ $
   title: [Miscellaneous],
 )
 
-#section-subheading("1", "Contribution Log")
+#section-subheading("1", "Contribution Log", target: <toc-a3-5-contributions>)
 
 #table(
   columns: (auto, 1fr),
@@ -608,6 +595,6 @@ $
 \
 
 
-#section-subheading("2", "References")
+#section-subheading("2", "References", target: <toc-a3-5-references>)
 
 #bibliography("references.bib", style: "apa", title: none, full: true)

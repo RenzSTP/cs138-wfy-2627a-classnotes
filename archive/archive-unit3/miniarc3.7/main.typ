@@ -76,6 +76,9 @@
 ]
 // END TITLE PAGE
 
+#include "table-of-contents.typ"
+#pagebreak(weak: true)
+
 // SECTION HEADER
 #show: notes.with(
   title: [Implicit Numerical Methods for PDEs],
@@ -83,7 +86,7 @@
 
 // SECTION SUBHEADER1
 
-#section-subheading("1", "Overview")
+#section-subheading("1", "Overview", target: <toc-a3-7-overview>)
 #h(2em) // fix indent for 1st paragraph
 Explicit methods are deemed simple to compute, but its stability requires $Delta t <= (Delta x)^2 / (2 c)$. Implicit methods are then used for the heat equation because they allow larger time steps without numerical instability. Halving the spatial grid spacing therefore cuts the maximum stable time step to one-quarter.
 
@@ -91,7 +94,7 @@ The trade-off is that implicit methods require solving a system of linear equati
 
 \ \
 // SECTION SUBHEADER2
-#section-subheading("2", "Backward-Time, Centered Space (BTCS) Scheme")
+#section-subheading("2", "Backward-Time, Centered Space (BTCS) Scheme", target: <toc-a3-7-btcs>)
 
 #section-subheading("2.1", "Problem and notation")
 
@@ -156,7 +159,7 @@ Equivalently, $B=I-r A$, where $A$ has $-2$ on the diagonal and $1$ on the adjac
 Starting from $u_i^0=f(x_i)$, we solve this tridiagonal system at each time step. With fixed $c,h,tau$, the matrix stays the same, so its factorization can be reused.
 \ \
 // SECTION SUBHEADER3
-#section-subheading("3", "Crank-Nicolson Scheme")
+#section-subheading("3", "Crank-Nicolson Scheme", target: <toc-a3-7-crank-nicolson>)
 #h(2em) // fix indent for 1st paragraph
 
 #section-subheading("3.1", "Derivation of the BTCS scheme")
@@ -243,7 +246,7 @@ Equivalently, $M = I - r/2 A$ and $N = I + r/2 A$ where $A$ is the same tridiago
 Starting from $u_i^0 = f(x_i)$, each time step first computes the right-hand side $N bold(u)^k + bold(b)$ and then solves the tridiagonal system for $bold(u)^(k+1)$. With fixed $c$, $h$, $tau$, the matrix $M$ stays the same, so its factorization can be reused.
 
 \ \
-#section-subheading("4", [Time-Independent PDEs])
+#section-subheading("4", [Time-Independent PDEs], target: <toc-a3-7-time-independent>)
 
 A time-independent PDE describes a field $u(x,y)$ that depends only on position, such as the steady temperature on a plate. The slides use the two-dimensional *Helmholtz equation* as a model elliptic boundary-value problem.
 $ u_(x x) + u_(y y) + lambda u = f(x,y). $
@@ -307,7 +310,7 @@ Write one equation per interior node. In its matrix row, place the center weight
 \ \
 
 // SECTION SUBHEADER5
-#section-subheading("5", "Worked Examples")
+#section-subheading("5", "Worked Examples", target: <toc-a3-7-worked-examples>)
 #h(2em) // fix indent for 1st paragraph
 
 #let st-colors = (
@@ -337,7 +340,7 @@ Write one equation per interior node. In its matrix row, place the center weight
 }
 
 #example(number: "1")[
-  *BTCS Stencil on a Space--Time Grid.*
+  *BTCS Stencil on a Space--Time Grid.* #metadata(none) <toc-a3-7-btcs-example>
 
   *Problem.* The grid below has seven spatial nodes $x_0, dots, x_6$, so $n = 5$ interior nodes and $Delta x = 1\/6$. Row $t_0$ comes from the initial condition $u(0, x) = sin(pi x)$, and the columns $x_0$ and $x_6$ come from the boundary values $alpha = beta = 0$:
   $ (u_1^0, u_2^0, u_3^0, u_4^0, u_5^0) = (0.5, thin 0.86603, thin 1, thin 0.86603, thin 0.5). $
@@ -397,7 +400,7 @@ Write one equation per interior node. In its matrix row, place the center weight
 ]
 
 #example(number: "2")[
-  *Crank--Nicolson Stencil on a Space--Time Grid.*
+  *Crank--Nicolson Stencil on a Space--Time Grid.* #metadata(none) <toc-a3-7-crank-nicolson-example>
 
   *Problem.* Use the same grid and row $t_0$ as Example 1: $n = 5$, $alpha = beta = 0$, $r = 1\/2$, and $(u_1^0, dots, u_5^0) = (0.5, thin 0.86603, thin 1, thin 0.86603, thin 0.5)$. Using Crank--Nicolson, (a) identify the nodes linked when computing $u_2^1$, and (b) compute row $t_1$.
 
@@ -535,7 +538,7 @@ Write one equation per interior node. In its matrix row, place the center weight
   title: [Miscellaneous],
 )
 
-#section-subheading("1", "Contribution Log")
+#section-subheading("1", "Contribution Log", target: <toc-a3-7-contributions>)
 
 #table(
   columns: (auto, 1fr),
@@ -551,7 +554,7 @@ Write one equation per interior node. In its matrix row, place the center weight
 )
 \
 
-#section-subheading("2", "References")
+#section-subheading("2", "References", target: <toc-a3-7-references>)
 + Ruaya, J. J., & Villar, J. J. (2026). _10. Partial differential equations_ [Lecture slides]. CS 138: Elementary Numerical Computing II.
 
 + Burden, R. L., Faires, J. D., & Burden, A. M. _Numerical Analysis_ (10th ed.). Cengage Learning. Section 12.2, backward-difference method

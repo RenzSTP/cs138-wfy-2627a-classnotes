@@ -140,3 +140,5 @@ Google Gemini [Verification notes for the Mini-Arc 3.2 summation problem, collec
 
 Mathematics Stack Exchange. #link("https://math.stackexchange.com/questions/1714921/evaluating-sum-n-1-infty-frac1n21")[Discussion 1714921] and
 #link("https://math.stackexchange.com/questions/108834/use-fourier-series-for-computing-sum-n-1-infty-frac12n-12")[discussion 108834].
+
+Padilla, Klex Felouise (prompter). #link("https://chatgpt.com/s/cx_6b23ffd6dd7481918f821f5b9c868e29")[ChatGPT conversation on compiling and verifying the three-arc archive].

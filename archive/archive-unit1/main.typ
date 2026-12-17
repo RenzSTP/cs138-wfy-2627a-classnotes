@@ -1,3 +1,5 @@
+#set page(numbering: "1", number-align: top + right)
+
   #include("miniarc1.typ")
 
 #pagebreak()

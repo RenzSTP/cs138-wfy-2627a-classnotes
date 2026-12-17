@@ -24,7 +24,7 @@
   title: [Miscellaneous],
 )
 
-#section-subheading("1", "Contribution Log")
+#section-subheading("1", "Contribution Log", target: <toc-a2-10-contributions>)
 #table(
   columns: (auto, 1fr),
   inset: 6pt,
@@ -39,5 +39,5 @@
 )
 
 \
-#section-subheading("2", "References")
+#section-subheading("2", "References", target: <toc-a2-10-references>)
 1. CS 138 Lecture Slides

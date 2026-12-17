@@ -25,7 +25,7 @@
 
 #set math.equation(numbering: none)
 // SECTION SUBHEADER1
-#section-subheading("1", "Sturm-Liouville Form")
+#section-subheading("1", "Sturm-Liouville Form", target: <toc-a3-2-generalized-form>)
 
 Recall from Section 2 that a differential equation in Sturm-Liouville form is written as
 
@@ -48,7 +48,7 @@ Under the assumptions of the Sturm-Liouville theorem, the eigenfunctions of a St
 ]
 
 // SECTION SUBHEADER3
-#section-subheading("2", "Piecewise Smoothness Assumptions")
+#section-subheading("2", "Piecewise Smoothness Assumptions", target: <toc-a3-2-smoothness>)
 #h(2em)
 
 Recall the fourth property of the Sturm-Liouville
@@ -110,7 +110,7 @@ through LibreTexts on November 27, 2026.
 \
 
 // SECTION SUBHEADER2
-#section-subheading("3", "Derivation of Generalized Fourier Coefficients")
+#section-subheading("3", "Derivation of Generalized Fourier Coefficients", target: <toc-a3-2-coefficients>)
 #h(2em) // fix indent for 1st paragraph
 
 This derivation will be taken from the lecture. Do not confuse this with the material that does not use ORTHONORMAL eigenfunctions.
@@ -152,7 +152,7 @@ $c_m = (chevron.l f (x), y_m (x) chevron.r_(r)) / (chevron.l y_m (x), y_m (x) ch
 \
 
 // SECTION SUBHEADER2
-#section-subheading("4", "Relation to Sin and Cosine Series")
+#section-subheading("4", "Relation to Sin and Cosine Series", target: <toc-a3-2-sine-cosine>)
 #h(2em) // fix indent for 1st paragraph
 
 Note the formula for the coefficient:

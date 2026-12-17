@@ -1,11 +1,12 @@
 #import "../assets.typ": *
 
 #set page(
-  header: [CS 138 / Numerical methods for PDEs],
+  header: numbered-header[CS 138 / Numerical methods for PDEs],
   numbering: "1",
 )
 
 #show: notes.with(
+  target: <toc-a3-6-cfl>,
   title: [3.6.4 CFL Condition and Applications],
   subtitle: [],
 )

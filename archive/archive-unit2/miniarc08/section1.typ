@@ -25,7 +25,7 @@
 
 
 // SECTION SUBHEADER1
-== Idea
+== Idea <toc-a2-08-taylor-idea>
 #h(2em) // fix indent for 1st paragraph
 Suppose you are given a set of discrete data points and want to find their derivative. However, because you only have these points rather than an explicit function or a continuous graph, you can't differentiate analytically. 
 
@@ -61,7 +61,7 @@ What we want to solve for is the $f'(x)$ term, and the $h^2/2 f''(xi)$ term is k
   subtitle: [ Arc 8 · Matias, Gabriel Ian Carl], 
 )
 // SECTION SUBHEADER1
-== Idea
+== Idea <toc-a2-08-first-order-idea>
 #definition[The limit definition of the derivative of the function $f$ at $x$ is given by: \ \
   #align(center)[$ f'(x) = lim_(h->0) (f(x + h) - f(x)) / h  $] 
 ]
@@ -96,7 +96,7 @@ We can also obtain the backward difference formula by negating $h$.  Note that i
   subtitle: [ Arc 8 · Reyes, Samantha Mikaylah],
 )
 
-== Idea
+== Idea <toc-a2-08-central-difference-idea>
 
 Central difference is a method of numerical differentiation which is usually used to approximate the first derivative of a function. This is different from forward and backward differences because instead of evaluating the derivative using a limit of $h arrow 0$, we evaluate by approximating the derivative using function values at 2 distinct points that are spaced around $x$. 
 
@@ -151,7 +151,7 @@ while $O(h^4)$ is now the remaining higher-order error. Considering that $h^2$ i
 error terms, we can then conclude that the overall truncation error will be $O(h^2)$. We ignore the error terms to get the central difference formula: $ f'(x) approx (f(x+h)-f(x-h))/(2h). $
 
 
-== Truncation Error and Accuracy
+== Truncation Error and Accuracy <toc-a2-08-central-difference-accuracy>
 
 From the Taylor expansion, we end up with the leading error of $ -h^2/6 f'''(x)+O(h^4) $
 
@@ -178,7 +178,7 @@ $ E(h/2) approx E(h)/4. $
 Overall, by halving the step size, the truncation error gets approximately reduced by a factor of 4 if the leading error term is what dominates.
 
 
-== Example
+== Example <toc-a2-08-central-difference-example>
 
 Consider $f(x) = -0.1x^4 - 0.15x^3 - 0.5x^2 - 0.25x + 1.2. $ We want to approximate $f'(0.5)$ using the central difference method with step size of $h = 0.5$.
 
@@ -195,7 +195,7 @@ $f'(x) = -0.4x^3 - 0.45x^2 - x - 0.25. $ So when $x = 0.5$ and we plug it into t
 The absolute error is:
 $ "error" = abs(-0.9125-(-1)) = 0.0875. $
 
-All in all, the central difference method gives an approximation of $-1$. This is close to the value of exact derivative which is $-0.9125$.
+All in all, the central difference method gives an approximation of $-1$. This is close to the value of exact derivative which is $-0.9125$. #metadata(none) <toc-a2-08-central-difference-example-end>
 
 
 == Algorithm
@@ -271,7 +271,7 @@ add more nodes:
 - Equivalently, interpolate $f$ by a polynomial $p$ with $p(x_i) = f(x_i)$, then
   evaluate $p'(x_0), p''(x_0), dots$
 
-= Stencils
+= Stencils <toc-a2-08-stencils>
 
 #definition(name: "Stencil")[
   A stencil for the $p$-th derivative is a formula
@@ -387,7 +387,7 @@ $ f''(x) approx 1/h^2 [
     Backward coefficients are these rows reversed, with the sign flipped for odd $p$.],
 )
 
-= Undetermined coefficients
+= Undetermined coefficients <toc-a2-08-undetermined-coefficients>
 
 In this method the accuracy is imposed as a condition and the weights are solved
 for.
@@ -404,7 +404,7 @@ for.
   + Solve the system for $a_s$, then read the first remaining coefficient to
     obtain the truncation error.
 ]
-]
+] <toc-a2-08-undetermined-coefficients-algorithm>
 
 Step 4 is the statement that the formula is exact on polynomials up to degree
 $p + m - 1$. The system formed in step 4 has one row per condition and one column per
@@ -413,7 +413,7 @@ more conditions than unknowns, and the extra rows hold only by symmetry (see the
 $f''$ example below).
 
 
-== *Example 1: Central first derivative with 3 nodes* \
+== *Example 1: Central first derivative with 3 nodes* \ <toc-a2-08-stencil-examples>
 With $S = {-1, 0, 1}$ and unknown weights, expand the three samples and collect:
 
   $ a_(-1) f(x-h) + a_0 f(x) + a_1 f(x+h) = (a_(-1) + a_0 + a_1) f(x) + h (a_1 - a_(-1)) f'(x) \
@@ -496,7 +496,7 @@ With $S = {-1, 0, 1}$ and unknown weights, expand the three samples and collect:
 
   which is the $p = 2$, $m = 1$ row of the forward table above — the same weights the
   previous example reached from the moment system. The error is $+h f'''(xi)$, so the
-  order is $1$.
+  order is $1$. #metadata(none) <toc-a2-08-stencil-examples-end>
 
 
 = Stencil Generalization

@@ -26,7 +26,7 @@
 
 // SECTION SUBHEADER1
 
-#section-subheading("1", "Overview")
+#section-subheading("1", "Overview", target: <toc-a3-2-overview>)
 #h(2em) // fix indent for 1st paragraph
 // idk some bullshit here 
 // we know sine fourier, and cosine fourier, and the fourier from combining the two, but fourier series can be created from other orthogonal basis functions as well
@@ -47,7 +47,7 @@ As will be explored in more detail later, mutual orthogonality is a property of 
 \ \
 
 // SECTION SUBHEADER2
-#section-subheading("2", "Motivating Problem")
+#section-subheading("2", "Motivating Problem", target: <toc-a3-2-motivating-problem>)
 #h(2em) // fix indent for 1st paragraph
 // maybe we can use the cauchy-euler bvp here again since it's in the herman reference and we can still use the SL theory for this? 
 We have seen in class that a Cauchy-Euler equation of the form: 

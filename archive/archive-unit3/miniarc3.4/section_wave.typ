@@ -32,8 +32,7 @@
 
 // SECTION SUBHEADER1
 
-#section-subheading("1", "Problem")
-<wave-problem>
+#section-subheading("1", "Problem", target: <wave-problem>)
 
 #h(2em) // fix indent for 1st paragraph
 
@@ -146,8 +145,7 @@ string of length $L$ with both ends fixed.
 
 #pagebreak()
 #line(length: 100%)
-#section-subheading("2", "Solution")
-<wave-solution>
+#section-subheading("2", "Solution", target: <wave-solution>)
 
 By separation of variables, assume the solution is of the
 form:
@@ -216,8 +214,7 @@ $
 #v(2em)
 
 #line(length: 100%)
-#section-subheading("2.1", [Spatial ODE ($x$)])
-<wave-spatial>
+#section-subheading("2.1", [Spatial ODE ($x$)], target: <wave-spatial>)
 
 The spatial ODE is simpler. We have:
 $
@@ -448,8 +445,7 @@ $
 
 #pagebreak()
 #line(length: 100%)
-#section-subheading("2.2", [Temporal ODE ($t$)])
-<wave-temporal>
+#section-subheading("2.2", [Temporal ODE ($t$)], target: <wave-temporal>)
 
 Recall the temporal ODE obtained earlier:
 $
@@ -506,8 +502,7 @@ $
 
 #pagebreak()
 #line(length: 100%)
-#section-subheading("2.3", [General solution])
-<wave-general>
+#section-subheading("2.3", [General solution], target: <wave-general>)
 
 Recall that we obtained the following solutions to the
 spatial and temporal ODEs, respectively:

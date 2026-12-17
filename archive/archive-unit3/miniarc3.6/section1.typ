@@ -1,7 +1,7 @@
 #import "../assets.typ": *
 
 #set page(
-  header: [CS 138 / Numerical methods for PDEs],
+  header: numbered-header[CS 138 / Numerical methods for PDEs],
   numbering: "1",
 )
 
@@ -37,7 +37,7 @@
 
 #let grid-label(x, y, body) = place(top + left, dx: x, dy: y, body)
 
-#section-subheading(1, [Introduction to explicit methods])
+#section-subheading(1, [Introduction to explicit methods], target: <toc-a3-6-explicit-introduction>)
 
 Time-dependent partial differential equations (PDEs), such as the one-dimensional heat equation
 $ u_t = alpha u_(x x), quad 0 < x < L, quad t > 0 $
@@ -52,7 +52,7 @@ In the lecture, there are two main ways to discretize time-dependent PDEs:
 In an *explicit fully discrete method*, the formula for the solution at the next time step depends only on past values at known time levels. Each unknown node can be computed directly without solving a system of linear equations (SLEs).
 
 \
-#section-subheading(2, [Computational grid: spatial and temporal discretization])
+#section-subheading(2, [Computational grid: spatial and temporal discretization], target: <toc-a3-6-computational-grid>)
 
 Consider a one-dimensional time-dependent domain $0 <= x <= L$ and $0 <= t <= T$. To discretize this continuous region, we partition both axes into uniform subintervals:
 

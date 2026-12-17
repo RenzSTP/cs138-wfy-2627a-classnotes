@@ -15,20 +15,7 @@
 #show title: set align(center)
 #show title: set text(size: 48pt)
 
-#let table_of_contents-subitem(title, page) = {
-  grid(
-    columns: (auto, 1fr, auto),
-    column-gutter: 0.5em,
-
-    [#h(1em) #title],
-    box(
-      width: 100%,
-      clip: true,
-      repeat[.]
-    ),
-    [#page],
-  )
-}
+#import "../assets.typ": toc-entry
 
 /// END STYLING
 
@@ -41,49 +28,49 @@
 
   // SECTION 1
   #text(weight: "bold")[I. Eigenvalue BVPs]
-  #table_of_contents-subitem[Eigenvalue BVPs][3]
+  #toc-entry(<toc-a2-06-eigenvalue-bvps>)[Eigenvalue BVPs]
   
   #v(0.5em)
 
   // SECTION 2
   #text(weight: "bold")[II. The Cauchy-Euler Equation]
-  #table_of_contents-subitem[Cauchy-Euler Substitution][8]
+  #toc-entry(<toc-a2-06-cauchy-euler>)[Cauchy-Euler Substitution]
 
   
   #v(0.5em)
 
  // SECTION 3
   #text(weight: "bold")[III. Generalized Eigenvalue Problems]
-  #table_of_contents-subitem[Definition and General Form][11]
-  #table_of_contents-subitem[Boundary Conditions][11]
-  #table_of_contents-subitem[General Solution Procedure][15]
+  #toc-entry(<toc-a2-06-definition>)[Definition and General Form]
+  #toc-entry(<toc-a2-06-boundary-conditions>)[Boundary Conditions]
+  #toc-entry(<toc-a2-06-procedure>)[General Solution Procedure]
 
    #v(0.5em)
 
  // SECTION 4
   #text(weight: "bold")[IV. Sturm–Liouville Problems]
-  #table_of_contents-subitem[The Sturm-Liouville Equation][16]
-  #table_of_contents-subitem[The Sturm-Liouville Theorem][17]
+  #toc-entry(<toc-a2-06-sturm-liouville-equation>)[The Sturm-Liouville Equation]
+  #toc-entry(<toc-a2-06-sturm-liouville-theorem>)[The Sturm-Liouville Theorem]
 
    #v(0.5em)
    
   // SECTION 5
   #text(weight: "bold")[V. Sturm-Liouville Applications]
-  #table_of_contents-subitem[Special Second Order Differential Equations][19]
+  #toc-entry(<toc-a2-06-special-second-order-equations>)[Special Second Order Differential Equations]
 
   #v(0.5em)
    
   // SECTION 5
   #text(weight: "bold")[VI. Power Series]
-  #table_of_contents-subitem[Taylor and Maclaurin Series][22]
-  #table_of_contents-subitem[Solving an ODE by Power Series][23]
+  #toc-entry(<toc-a2-06-taylor-maclaurin>)[Taylor and Maclaurin Series]
+  #toc-entry(<toc-a2-06-power-series-solution>)[Solving an ODE by Power Series]
   
   #v(0.5em)
   
   // SECTION END
   #text(weight: "bold")[VII. Miscellaneous]
-  #table_of_contents-subitem[Contribution Log][25]
-  #table_of_contents-subitem[References][25]
+  #toc-entry(<toc-a2-06-contributions>)[Contribution Log]
+  #toc-entry(<toc-a2-06-references>)[References]
 
 
 // END TITLE PAGE

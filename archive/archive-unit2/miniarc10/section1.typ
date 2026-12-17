@@ -26,7 +26,7 @@
 
 // SECTION SUBHEADER1
 
-#section-subheading("1", "Overview")
+#section-subheading("1", "Overview", target: <toc-a2-10-overview>)
 #h(2em) // fix indent for 1st paragraph
 Recall that linear BVPs can be treated as a system of linear equations. For nonlinear BVPs however, the system involved doesnt have to be linear anymore. However, both BVP types can be treated as root-finding problems. This mini-arc will revolve around the application of finite difference approximation for solving BVPs.
 // #lorem(100) 
@@ -35,7 +35,7 @@ Recall that linear BVPs can be treated as a system of linear equations. For nonl
 \
 
 // SECTION SUBHEADER2
-#section-subheading("2", "Jacobian")
+#section-subheading("2", "Jacobian", target: <toc-a2-10-jacobian>)
 #h(2em) // fix indent for 1st paragraph
 #definition(name: "Jacobian")[
   Let F: $bb(R)^n -> bb(R)^m$ be a differentiable function. Then, the Jacobian of $F$, denoted as $J_F$, is 
@@ -52,7 +52,7 @@ One can imagine the Jacobian as the total derivative of a multivariable function
 
 \
 
-#section-subheading("3", "Newton Linearization")
+#section-subheading("3", "Newton Linearization", target: <toc-a2-10-linearization>)
 #h(2em)
 Given the Taylor Expansion $f(x + Delta x) approx f(x) + f'(x) Delta x$, by setting $f(x + Delta x) = 0$,
 $
@@ -82,7 +82,7 @@ This now allows us to perform Newton's method for SNLEs!
 
 \
 
-#section-subheading("4", "Newton's Method for Systems of Nonlinear Equations")
+#section-subheading("4", "Newton's Method for Systems of Nonlinear Equations", target: <toc-a2-10-newton-systems>)
 
 #h(2em)
 When dealing with a System of Nonlinear Equations (SNLE), we want to find the specific variables where a vector of functions, denoted as *$F$*$(x)$, equals zero. Instead of finding the derivative of a single variable, we use the Jacobian matrix discussed above, which contains all the partial derivatives of our system.

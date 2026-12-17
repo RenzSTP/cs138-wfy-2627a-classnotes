@@ -15,20 +15,7 @@
 #show title: set align(center)
 #show title: set text(size: 48pt)
 
-#let table_of_contents-subitem(title, page) = {
-  grid(
-    columns: (auto, 1fr, auto),
-    column-gutter: 0.5em,
-
-    [#h(1em) #title],
-    box(
-      width: 100%,
-      clip: true,
-      repeat[.]
-    ),
-    [#page],
-  )
-}
+#import "../assets.typ": toc-entry
 
 /// END STYLING
 
@@ -40,29 +27,29 @@
 
   // SECTION 1
   #text(weight: "bold")[I. Linear Shooting Method]
-  #table_of_contents-subitem[Problem][3]
-  #table_of_contents-subitem[Definition][3]
-  #table_of_contents-subitem[Theorem: Existence and Uniqueness of the Linear BVP][3]
-  #table_of_contents-subitem[Linear Shooting Method Proof][4]
-  #table_of_contents-subitem[Step by Step Process][5]
-  #table_of_contents-subitem[Worked Example: Using Euler's Method][6]
-  #table_of_contents-subitem[Worked Example: Using RK4][9]
+  #toc-entry(<toc-a2-07-linear-problem>)[Problem]
+  #toc-entry(<toc-a2-07-definition>)[Definition]
+  #toc-entry(<toc-a2-07-existence-and-uniqueness>)[Theorem: Existence and Uniqueness of the Linear BVP]
+  #toc-entry(<toc-a2-07-linear-proof>)[Linear Shooting Method Proof]
+  #toc-entry(<toc-a2-07-linear-steps>)[Step by Step Process]
+  #toc-entry(<toc-a2-07-euler-example>)[Worked Example: Using Euler's Method]
+  #toc-entry(<toc-a2-07-rk4-example>)[Worked Example: Using RK4]
   
   #v(0.5em)
 
   // SECTION 2
   #text(weight: "bold")[II. Nonlinear Shooting Method]
-  #table_of_contents-subitem[Gist of the Method][12]
-  #table_of_contents-subitem[Derivation and Explanation][12]
-  #table_of_contents-subitem[Using Newton's Method][13]
-  #table_of_contents-subitem[Example: Setup using Newthon's Method][14]
+  #toc-entry(<toc-a2-07-nonlinear-idea>)[Gist of the Method]
+  #toc-entry(<toc-a2-07-nonlinear-derivation>)[Derivation and Explanation]
+  #toc-entry(<toc-a2-07-newton>)[Using Newton's Method]
+  #toc-entry(<toc-a2-07-newton-example>)[Worked Example: Setup Using Newton's Method]
 
 #v(0.5em)
   
   // SECTION END
   #text(weight: "bold")[III. Miscellaneous]
-  #table_of_contents-subitem[Contribution Log][16]
-  #table_of_contents-subitem[References][16]
+  #toc-entry(<toc-a2-07-contributions>)[Contribution Log]
+  #toc-entry(<toc-a2-07-references>)[References]
 
 
 // END TITLE PAGE

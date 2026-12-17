@@ -36,8 +36,7 @@
 #let indent = h(2em)
 
 
-#section-subheading("1", "Introduction")
-<dalembert-introduction>
+#section-subheading("1", "Introduction", target: <dalembert-introduction>)
 
 The bonus topic (for lifeline points), d'Alembert's solution, is an explicit formula for the solution of the wave equation, assuming there are no boundaries, so the equation holds for $-infinity < x < infinity$
 
@@ -71,8 +70,7 @@ displacement, which is why a pulse splits into two half-height
 copies.
 
 #v(1em)
-#section-subheading("2", "Derivation")
-<dalembert-derivation>
+#section-subheading("2", "Derivation", target: <dalembert-derivation>)
 The following derivation is again, based on Gockenbach.
 
 

@@ -10,25 +10,12 @@
 // STYLING
 
 #set page("a4", numbering: "1", number-align: top + right)
-#set text(size: 12pt)
+#set text(size: 11pt)
 #set par(justify: true)
 #show title: set align(center)
 #show title: set text(size: 48pt)
 
-#let table_of_contents-subitem(title, page) = {
-  grid(
-    columns: (auto, 1fr, auto),
-    column-gutter: 0.5em,
-
-    [#h(1em) #title],
-    box(
-      width: 100%,
-      clip: true,
-      repeat[.]
-    ),
-    [#page],
-  )
-}
+#import "../assets.typ": toc-entry
 
 /// END STYLING
 
@@ -40,73 +27,72 @@
 
   // SECTION 1
   #text(weight: "bold")[I. Taylor Series]
-  #table_of_contents-subitem[Idea and Formulas][4]
-  // #table_of_contents-subitem[Motivating Problem][4]
+  #toc-entry(<toc-a2-08-taylor-idea>)[Idea and Formulas]
   
   #v(0.5em)
 
   // SECTION 2
   #text(weight: "bold")[II. First Order Difference Formulas]
-  #table_of_contents-subitem[Idea and Formulas][5]
+  #toc-entry(<toc-a2-08-first-order-idea>)[Idea and Formulas]
   
   #v(0.5em)
 
  // SECTION 3
   #text(weight: "bold")[III. The Central Difference Method]
-  #table_of_contents-subitem[Idea and Derivation][6]
-  #table_of_contents-subitem[Truncation Error and Accuracy][7]
-  #table_of_contents-subitem[Example][8-9]
+  #toc-entry(<toc-a2-08-central-difference-idea>)[Idea and Derivation]
+  #toc-entry(<toc-a2-08-central-difference-accuracy>)[Truncation Error and Accuracy]
+  #toc-entry(<toc-a2-08-central-difference-example>, through: <toc-a2-08-central-difference-example-end>)[Example]
 
 
 #v(0.5em)
 
 // SECTION 4
   #text(weight: "bold")[IV. Stencils and Undetermined Coefficients]
-  #table_of_contents-subitem[Stencils][10]
-  #table_of_contents-subitem[Undetermined Coefficients][11]
-  #table_of_contents-subitem[Examples][12-14]
-  #table_of_contents-subitem[Algorithm][14]
+  #toc-entry(<toc-a2-08-stencils>)[Stencils]
+  #toc-entry(<toc-a2-08-undetermined-coefficients>)[Undetermined Coefficients]
+  #toc-entry(<toc-a2-08-undetermined-coefficients-algorithm>)[Algorithm]
+  #toc-entry(<toc-a2-08-stencil-examples>, through: <toc-a2-08-stencil-examples-end>)[Examples]
 
 
 #v(0.5em)
 
 // SECTION 5
   #text(weight: "bold")[V. Richardson Extrapolation]
-  #table_of_contents-subitem[Central Difference and Truncation Error][15]
-  #table_of_contents-subitem[Effect of Step Size and Error Cancellation][15-16]
-  #table_of_contents-subitem[Generalized Richardson Extrapolation][16]
-  #table_of_contents-subitem[Example][16-17]
+  #toc-entry(<toc-a2-08-richardson-central-difference>)[Central Difference and Truncation Error]
+  #toc-entry(<toc-a2-08-richardson-step-size>, through: <toc-a2-08-richardson-step-size-end>)[Effect of Step Size and Error Cancellation]
+  #toc-entry(<toc-a2-08-generalized-richardson>)[Generalized Richardson Extrapolation]
+  #toc-entry(<toc-a2-08-richardson-example>, through: <toc-a2-08-richardson-example-end>)[Example]
 
 
 #v(0.5em)
 
 // SECTION 6
   #text(weight: "bold")[VI. Finite Difference Method]
-  #table_of_contents-subitem[General Form of the FDA][18]
-  #table_of_contents-subitem[Examples][19-20]
+  #toc-entry(<toc-a2-08-finite-difference-form>)[General Form of the FDA]
+  #toc-entry(<toc-a2-08-finite-difference-examples>, through: <toc-a2-08-finite-difference-examples-end>)[Examples]
 
 
 #v(0.5em)
 
 // SECTION 7
   #text(weight: "bold")[VII. Finite-Difference Approximation for Neumann Boundary Conditions]
-  #table_of_contents-subitem[General FDA for Neumann Boundary Conditions][21]
-  #table_of_contents-subitem[Example][22]
+  #toc-entry(<toc-a2-08-neumann-general-form>)[General FDA for Neumann Boundary Conditions]
+  #toc-entry(<toc-a2-08-neumann-example>)[Example]
 
 
 #v(0.5em)
 
 // SECTION 8
   #text(weight: "bold")[VIII. Method of Fictitious Points]
-  #table_of_contents-subitem[General Form of FDA Using Methods of Fictitious Points][23-25]
-  #table_of_contents-subitem[Example][25-26]
+  #toc-entry(<toc-a2-08-fictitious-points-general-form>, through: <toc-a2-08-fictitious-points-general-form-end>)[General Form of FDA Using Methods of Fictitious Points]
+  #toc-entry(<toc-a2-08-fictitious-points-example>, through: <toc-a2-08-fictitious-points-example-end>)[Example]
 
 
 #v(0.5em)
   
   // SECTION END
   #text(weight: "bold")[IX. Miscellaneous]
-  #table_of_contents-subitem[Contribution Log][27]
-  #table_of_contents-subitem[References][27]
+  #toc-entry(<toc-a2-08-contributions>)[Contribution Log]
+  #toc-entry(<toc-a2-08-references>)[References]
 
 // END TITLE PAGE

@@ -24,7 +24,7 @@
   title: [Miscellaneous],
 )
 
-#section-subheading("1", "Contribution Log")
+#section-subheading("1", "Contribution Log", target: <toc-a2-08-contributions>)
 
 #table(
   columns: (auto, 1fr),
@@ -43,7 +43,7 @@
 )
 \
 
-#section-subheading("2", "References")
+#section-subheading("2", "References", target: <toc-a2-08-references>)
 + Burden and Faires. _Numerical Analysis_.
 + Chapra, S. C., & Canale, R. P. (2015). _Numerical methods for engineers_ (7th ed.).
 + CS 138. _Boundary Value Problems: Numerical Methods —Finite Difference Method._ Scientific Computing Laboratory, University of the Philippines Diliman.

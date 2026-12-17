@@ -28,7 +28,7 @@
 
 
 // SECTION SUBHEADER1
-#section-subheading("1", "Gist of the Method")
+#section-subheading("1", "Gist of the Method", target: <toc-a2-07-nonlinear-idea>)
 //#h(2em) // fix indent for 1st paragraph
 
 Note: The ultimate goal of the shooting method is to approximate the unknown "initial" slope $s$, i.e. the slope at $a$. This is implicitly a solution to the given BVP because if we plug it into $s$ in IVP 1 below and then solve/approximate it, the resulting solution $y$ will also solve the original BVP (because of how we will set things up).\ \
@@ -49,7 +49,7 @@ Note: The shooting method is thus comprised of a nested "loop" of approximations
 
 
 // SECTION SUBHEADER2
-#section-subheading("2", "Derivation/Explanation")
+#section-subheading("2", "Derivation/Explanation", target: <toc-a2-07-nonlinear-derivation>)
 Suppose we're looking at the BVP $ y'' = f(x, y, y'); y(a) = alpha "and" y(b) = beta. $
 
 
@@ -88,7 +88,7 @@ $
 
 
 // SECTION SUBHEADER3
-#section-subheading("3", "Using Newton's Method")
+#section-subheading("3", "Using Newton's Method", target: <toc-a2-07-newton>)
 #h(2em) // fix indent for 1st paragraph
 
 
@@ -188,7 +188,7 @@ $ s_k = s_(k - 1) - (y(b, s_(k - 1)) - beta)/(z(b, s_(k - 1))). $
 Which is the same iteration scheme as discussed in the previous section! 
 
 \
-#section-subheading("4", "Setup Example Using Newton's Method")
+#section-subheading("4", "Setup Example Using Newton's Method", target: <toc-a2-07-newton-example>)
 \
 This is similar to one of the seatworks we had during class.
 

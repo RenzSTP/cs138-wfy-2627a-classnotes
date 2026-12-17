@@ -28,7 +28,7 @@
 
 
 // SECTION SUBHEADER1
-#section-subheading("1", "Generalized Fourier Series")
+#section-subheading("1", "Generalized Fourier Series", target: <toc-a3-1-generalized>)
 
 #h(2em)
 Periodic functions are generally represented using a linear combination of sines and cosines. Generalized Fourier series expand these over arbitrary sets of orthogonal functions defined on intervals $[a, b]$ wrt a non-negative weight function $r(x)$.
@@ -133,7 +133,7 @@ This produces the following behaviors:
 ]
 
 // SECTION SUBHEADER2
-#section-subheading("2", "Fourier Sine Series")
+#section-subheading("2", "Fourier Sine Series", target: <toc-a3-1-sine>)
 #h(2em) // fix indent for 1st paragraph
 When a function $f(x)$ defined on a symmetric interval $[-L, L]$ is *odd* (i.e., $f(-x) = -f(x)$), we can represent it purely as an infinite sum of sine functions, since each basis function $sin((n pi x)/L)$ is itself odd. This representation is known as the *Fourier sine series*.
 
@@ -233,7 +233,7 @@ $ integral_0^L f(x) sin((m pi x)/L) d x = B_m L/2 quad ==> quad B_n = 2/L integr
 \
 
 // SECTION SUBHEADER3
-#section-subheading("3", "Fourier Cosine Series")
+#section-subheading("3", "Fourier Cosine Series", target: <toc-a3-1-cosine>)
 #h(2em) // fix indent for 1st paragraph
 Conversely, an *even* function $f(x)$ on $[-L, L]$ (satisfying $f(-x) = f(x)$) can be represented solely in terms of cosine functions, including the constant mode $n = 0$ since $cos(0) = 1$.
 
@@ -306,7 +306,7 @@ Conversely, an *even* function $f(x)$ on $[-L, L]$ (satisfying $f(-x) = f(x)$) c
 \ 
 
 // SECTION SUBHEADER4
-#section-subheading("4", "Full Fourier Series")
+#section-subheading("4", "Full Fourier Series", target: <toc-a3-1-full>)
 #h(2em) // fix indent for 1st paragraph
 #definition(name: "Fourier Series")[
   A Fourier series of $f(x)$ along the intervals $[-L, L]$:

@@ -22,7 +22,7 @@
   subtitle: [ Arc 9 · Part 3 · Partial Differential Equations],
 )
 
-== Motivation
+== Motivation <toc-a3-3-pde-motivation>
 Unlike ODEs (one independent variable), PDEs describe unknowns depending on two or more variables, such as rod temperature $u(x, t)$ or string displacement $u(x, t)$, using partial derivatives.
 
 #definition(name: "Partial Differential Equation")[ An equation that involves partial derivatives with more than one independent variable, relating an unknown function $u(x_1, dots, x_n)$ and its partial derivatives:
@@ -50,7 +50,7 @@ A *constitutive law* specifies the flux $q$ and closes the equation:
 Unlike ODEs (that have arbitrary *constants*), PDE solutions involve arbitrary *functions*. Thus, PDEs require *initial* and *boundary conditions* to isolate a specific solution.
 
 \
-== Classification of Second-Order Linear PDEs
+== Classification of Second-Order Linear PDEs <toc-a3-3-pde-classification>
 *Consider the PDE:*
 
 $ A #duxx  + B #du/(#dx #dy) + C #duyy  + f(x, y, u, #du/#dx, #du/#dy) $
@@ -102,7 +102,7 @@ $ #duu/#dx^2 + #duu/#dy^2 = rho(x,y) $
 
 = Heat Equation
 
-== Motivation and Physical Intuition
+== Motivation and Physical Intuition <toc-a3-3-heat-motivation>
 \
 Now, let's consider a thin, uniform, insulated rod of length $L$ whose temperature varies along position $x in [0, L]$ and time $t >= 0$, denoted $u(x, t)$ (or $T(x, t)$). Suppose we heat a narrow section near the middle of the rod to a high temperature while keeping the endpoints fixed at a lower temperature.
 
@@ -115,7 +115,7 @@ Now, let's consider a thin, uniform, insulated rod of length $L$ whose temperatu
   where $u(x, t)$ is the temperature (or diffusing quantity) at position $x$ and time $t$, and $alpha > 0$ is the thermal diffusivity constant.
 ]
 
-== Derivation
+== Derivation <toc-a3-3-heat-derivation>
 
 To derive the 1D heat equation, consider heat conduction along a uniform cylindrical rod of cross-sectional area $A$, mass density $rho$, specific heat capacity $c_p$, and thermal conductivity $k$. We examine an infinitesimal control volume bounded between $x$ and $x + dx$.
 
@@ -155,7 +155,7 @@ $ (partial u) / (partial t) = (k) / (rho c_p) (partial^2 u) / (partial x^2) $
 Defining the thermal diffusivity constant $alpha = (k) / (rho c_p)$ gives the standard 1D Heat Equation:
 $ (partial u) / (partial t) = alpha (partial^2 u) / (partial x^2) $
 
-== Worked Example: Cooling Rod with Sine Initial Profile
+== Worked Example: Cooling Rod with Sine Initial Profile <toc-a3-3-heat-worked-example>
 
 Consider the heat equation on $0 < x < L$, $t > 0$:
 $ (partial u) / (partial t) = k (partial^2 u) / (partial x^2) $
@@ -196,7 +196,7 @@ $ u(x, t) = 6 sin((pi x) / L) exp(-k (pi / L)^2 t) $
 - *IC:* At $t = 0$, $exp(0) = 1$, recovering $u(x, 0) = 6 sin((pi x) / L)$.
 - *PDE:* $u_t = -k (pi / L)^2 u$ and $u_(x x) = -(pi / L)^2 u$, satisfying $u_t = k u_(x x)$.
 
-== Examples
+== Examples <toc-a3-3-heat-examples>
 #example(number: "1")[
   *Wave Equation.* \
   Solve the PDE $u(x,t) = X(x)T(t)$\

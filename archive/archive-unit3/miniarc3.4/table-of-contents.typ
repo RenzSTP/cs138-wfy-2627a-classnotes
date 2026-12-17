@@ -15,20 +15,7 @@
 #show title: set align(center)
 #show title: set text(size: 48pt)
 
-#let table_of_contents-subitem(title, page) = {
-  grid(
-    columns: (auto, 1fr, auto),
-    column-gutter: 0.5em,
-
-    [#h(1em) #title],
-    box(
-      width: 100%,
-      clip: true,
-      repeat[.]
-    ),
-    [#page],
-  )
-}
+#import "../assets.typ": toc-entry
 
 /// END STYLING
 
@@ -40,45 +27,27 @@
 
   // SECTION 1
   #text(weight: "bold")[Hyperbolic PDEs]
-  #table_of_contents-subitem[Overview][
-    #context locate(<hyperbolic-overview>).page()
-  ]
+  #toc-entry(<hyperbolic-overview>)[Overview]
   #v(0.5em)
   
   #text(weight: "bold")[Wave equation]
-  #table_of_contents-subitem[Problem][
-    #context locate(<wave-problem>).page()
-  ]
-  #table_of_contents-subitem[Solution][
-    #context locate(<wave-solution>).page()
-  ]
-  #table_of_contents-subitem[Spatial ODE][
-    #context locate(<wave-spatial>).page()
-  ]
-  #table_of_contents-subitem[Temporal ODE][
-    #context locate(<wave-temporal>).page()
-  ]
-  #table_of_contents-subitem[General solution][
-    #context locate(<wave-general>).page()
-  ]
+  #toc-entry(<wave-problem>)[Problem]
+  #toc-entry(<wave-solution>)[Solution]
+  #toc-entry(<wave-spatial>)[Spatial ODE]
+  #toc-entry(<wave-temporal>)[Temporal ODE]
+  #toc-entry(<wave-general>)[General solution]
   #v(0.5em)
 
   #text(weight: "bold")[Diffusion-Advection equation]
-  #table_of_contents-subitem[Problem][
-    #context locate(<diffusion-advection-problem>).page()
-  ]
-  #table_of_contents-subitem[Solution][
-    #context locate(<diffusion-advection-solution>).page()
-  ]
+  #toc-entry(<diffusion-advection-problem>)[Problem]
+  #toc-entry(<diffusion-advection-solution>)[Solution]
   #v(0.5em)
   
   #text(weight: "bold")[d'Alembert's solution]
-  #table_of_contents-subitem[Overview][
-    #context locate(<dalembert-introduction>).page()
-  ]
-  #table_of_contents-subitem[Derivation][
-    #context locate(<dalembert-derivation>).page()
-  ]
+  #toc-entry(<dalembert-introduction>)[Overview]
+  #toc-entry(<dalembert-derivation>)[Derivation]
+  #v(0.5em)
+  #toc-entry(<toc-a3-4-contributions>, indent: 0pt)[*Contribution Log*]
   #v(0.5em)
   
 

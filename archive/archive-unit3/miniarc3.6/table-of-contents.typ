@@ -15,20 +15,7 @@
 #show title: set align(center)
 #show title: set text(size: 48pt)
 
-#let table_of_contents-subitem(title, page) = {
-  grid(
-    columns: (auto, 1fr, auto),
-    column-gutter: 0.5em,
-
-    [#h(1em) #title],
-    box(
-      width: 100%,
-      clip: true,
-      repeat[.]
-    ),
-    [#page],
-  )
-}
+#import "../assets.typ": toc-entry
 
 /// END STYLING
 
@@ -40,38 +27,40 @@
 
   // SECTION 1
   #text(weight: "bold")[I. Discretization of PDEs]
-  #table_of_contents-subitem[Overview][3]
-  #table_of_contents-subitem[Motivating Problem][4]
+  #toc-entry(<toc-a3-6-explicit-introduction>)[Introduction to Explicit Methods]
+  #toc-entry(<toc-a3-6-computational-grid>)[Computational Grid]
   
   #v(0.5em)
 
   // SECTION 2
   #text(weight: "bold")[II. Forward Time Central Space (FTCS)]
-  #table_of_contents-subitem[Introduction to FTCS][10]
-  #table_of_contents-subitem[Heat equation and notation][10]
-  #table_of_contents-subitem[Derivation of the FTCS recurrence][11]
-  #table_of_contents-subitem[Initial and boundary conditions][12]
-  #table_of_contents-subitem[Computational Procedure][14]
-  #table_of_contents-subitem[Worked example: homogenous boundaries][14]
-  #table_of_contents-subitem[Worked example: nonhomogenous boundaries][14]
+  #toc-entry(<toc-a3-6-ftcs-introduction>)[Introduction to FTCS]
+  #toc-entry(<toc-a3-6-heat-notation>)[Heat equation and notation]
+  #toc-entry(<toc-a3-6-ftcs-recurrence>)[Derivation of the FTCS recurrence]
+  #toc-entry(<toc-a3-6-initial-boundary>)[Initial and boundary conditions]
+  #toc-entry(<toc-a3-6-computational-procedure>)[Computational Procedure]
+  #toc-entry(<toc-a3-6-homogeneous>)[Worked example: homogeneous boundaries]
+  #toc-entry(<toc-a3-6-nonhomogeneous>)[Worked example: nonhomogeneous boundaries]
   
   #v(0.5em)
 
  // SECTION 3
   #text(weight: "bold")[III. Stability of Explicit Numerical Methods]
-  #table_of_contents-subitem[Introduction][6]
-  #table_of_contents-subitem[Stability of the explicit FTCS scheme (heat equation)][6]
-  #table_of_contents-subitem[Stability of the explicit wave equation scheme][7]
-  #table_of_contents-subitem[Summary][8]
+  #toc-entry(<toc-a3-6-stability-introduction>)[Introduction]
+  #toc-entry(<toc-a3-6-stability-ftcs>)[Stability of the explicit FTCS scheme (heat equation)]
+  #toc-entry(<toc-a3-6-stability-wave>)[Stability of the explicit wave equation scheme]
+  #toc-entry(<toc-a3-6-stability-summary>)[Summary]
   
 
 
 #v(0.5em)
   
   // SECTION END
-  #text(weight: "bold")[IV. Miscellaneous]
-  #table_of_contents-subitem[Contribution Log][24]
-  #table_of_contents-subitem[References][25]
+  #toc-entry(<toc-a3-6-cfl>, indent: 0pt)[*IV. CFL Condition and Applications*]
+  #v(0.5em)
+  #text(weight: "bold")[V. Miscellaneous]
+  #toc-entry(<toc-a3-6-contributions>)[Contribution Log]
+  #toc-entry(<toc-a3-6-references>)[References]
 
 
 // END TITLE PAGE

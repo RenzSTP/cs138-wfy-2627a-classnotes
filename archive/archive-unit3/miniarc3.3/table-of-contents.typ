@@ -15,20 +15,7 @@
 #show title: set align(center)
 #show title: set text(size: 48pt)
 
-#let table_of_contents-subitem(title, page) = {
-  grid(
-    columns: (auto, 1fr, auto),
-    column-gutter: 0.5em,
-
-    [#h(1em) #title],
-    box(
-      width: 100%,
-      clip: true,
-      repeat[.]
-    ),
-    [#page],
-  )
-}
+#import "../assets.typ": toc-entry
 
 /// END STYLING
 
@@ -40,21 +27,21 @@
 
   // SECTION 1
   #text(weight: "bold")[I. Introduction to Partial Derivative Equations]
-  #table_of_contents-subitem[Motivation and Definition][3]
-  #table_of_contents-subitem[Classification of Second-Order Linear PDEs][4]
+  #toc-entry(<toc-a3-3-pde-motivation>)[Motivation and Definition]
+  #toc-entry(<toc-a3-3-pde-classification>)[Classification of Second-Order Linear PDEs]
   
   #v(0.5em)
 
   // SECTION 2
   #text(weight: "bold")[II. Heat Equation]
-  #table_of_contents-subitem[Motivation and Physical Intuition][10]
-  #table_of_contents-subitem[Derivation][10]
-  #table_of_contents-subitem[Worked Example: Cooling Rod with Sine Initial Profile][11]
-  #table_of_contents-subitem[More Examples][12]
+  #toc-entry(<toc-a3-3-heat-motivation>)[Motivation and Physical Intuition]
+  #toc-entry(<toc-a3-3-heat-derivation>)[Derivation]
+  #toc-entry(<toc-a3-3-heat-worked-example>)[Worked Example: Cooling Rod with Sine Initial Profile]
+  #toc-entry(<toc-a3-3-heat-examples>)[More Examples]
   
   // SECTION END
   #text(weight: "bold")[IV. Miscellaneous]
-  #table_of_contents-subitem[Contribution Log][24]
-  #table_of_contents-subitem[References][25]
+  #toc-entry(<toc-a3-3-contributions>)[Contribution Log]
+  #toc-entry(<toc-a3-3-references>)[References]
 
 // END TITLE PAGE
