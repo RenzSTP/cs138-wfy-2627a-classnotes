@@ -17,4 +17,7 @@
 #include "archive-unit3/compiled.typ"
 
 #pagebreak(weak: true)
+#include "compiled_references.typ"
+
+#pagebreak(weak: true)
 #include "contribution_compilation.typ"
