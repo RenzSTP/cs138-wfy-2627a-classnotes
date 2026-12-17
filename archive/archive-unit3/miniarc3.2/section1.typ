@@ -35,9 +35,9 @@ The Fourier sine and cosine series represent periodic functions as linear combin
 // revisit the definition of orthogonal functions here to point out why we can use eigenfunctions as basis for a fourier series
 Recall the definition of orthogonal functions (also seen in the previous part): 
 
-#definition(name: "Orthogonal functions")[Two functions $f(x)$ and $g(x)$ defined on the interval $[a,b]$ are considered orthogonal if both $f$ and $g$ are nonzero and:
-$ integral_a^b f(x)g(x)dif x = 0 $
-This integral can also be referred to as their _weighted inner product_, $chevron f, g chevron.r_w$ on $[a,b]$. 
+#definition(name: "Orthogonal functions")[Two functions $f(x)$ and $g(x)$ defined on the interval $[a,b]$ are considered orthogonal with regards to a weight function $w(x)$ if both $f$ and $g$ are nonzero, $f eq.not g$ and:
+$ integral_a^b f(x)g(x)w(x)dif x = 0 $
+This integral can also be referred to as their _weighted inner product_, $chevron f, g chevron.r_w$ on $[a,b]$. Note that the weight function can also be represented as $r(x)$, so the product can also be written as $chevron f, g chevron.r_r$. 
 ]
 
 #h(2em) A set of functions can be called orthogonal if every pair of distinct functions in the set is orthogonal to each other. 
