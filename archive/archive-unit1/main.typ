@@ -13,6 +13,9 @@
 #pagebreak()
 #include("cheatsheet.typ")
 
+#import "assets.typ": compendium-cover
+#compendium-cover()
+
 //compendium for miniarc1
 
 #include("miniarc1/_miniarc1_Compendium.typ")

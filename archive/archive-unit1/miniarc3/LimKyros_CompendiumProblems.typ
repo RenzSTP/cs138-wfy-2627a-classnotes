@@ -1,92 +1,16 @@
-#set page("a4", numbering: "1", number-align: top + right)
-#set text(size: 12pt)
-#set par(justify: true)
-#show title: set align(center)
-#show title: set text(size: 48pt)
+#import "../assets.typ": qa, solution-box
 
-// I really hate how this is not the default
 #set math.mat(delim: "[")
 
+== Compendium Problem 7
 
-#let ink = black
-#let lightgray = rgb("#F2F2F2")
-#let midgray = rgb("#888888")
+#qa(auth: "Kyros Lim")[
+  *Source:* Burden & Faires, Numerical Analysis, Exercise Set 7.4, \#7
 
-#let table_of_contents-subitem(title, page) = {
-  grid(
-    columns: (auto, 1fr, auto),
-    column-gutter: 0.5em,
+  *Statement:*
 
-    [#h(1em) #title],
-    box(
-      width: 100%,
-      clip: true,
-      repeat[.]
-    ),
-    [#page],
-  )
-}
-
-/// END STYLING
-
-#let definition(title: none, body) = block(
-  fill: lightgray,
-  inset: 10pt,
-  radius: 4pt,
-  width: 100%,
-  stroke: (left: 3pt + ink),
-)[
-  #text(fill: ink, weight: "bold")[Definition #if title != none [(#title)].]
-  #body
-]
-
-#let theorem(title: none, body) = block(
-  fill: white,
-  inset: 10pt,
-  radius: 4pt,
-  width: 100%,
-  stroke: 1pt + ink,
-)[
-  #emph(body)
-]
-
-#let example(number: none, body) = block(
-  fill: lightgray,
-  inset: 10pt,
-  radius: 4pt,
-  width: 100%,
-  stroke: (left: 3pt + midgray),
-)[
-  #text(fill: ink, weight: "bold")[Example #if number != none [#number].]
-  #body
-]
-
-#let problem(number: none, source: none, body) = block(
-  fill: white,
-  inset: 10pt,
-  radius: 4pt,
-  width: 100%,
-  stroke: (left: 3pt + ink),
-)[
-  #text(fill: ink, weight: "bold")[Compendium Problem #if number != none [#number]]
-  #if source != none [ #text(size: 9pt, fill: midgray)[(Source: #source)]]
-  #linebreak()
-  #body
-]
-
-#let remark(body) = block(
-  fill: none,
-  inset: (left: 10pt),
-  width: 100%,
-)[
-  #text(style: "italic", fill: midgray)[Remark: ] #body
-]
-
-#problem(number: "7", source: "Burden & Faires, Numerical Analysis, Exercise Set 7.4, #7")[
-  *Statement:* 
-  
   *(a)* Prove that the coefficient matrix of the system below is tridiagonal and positive definite, then
-  
+
   *(b)* find the first two iterations of the SOR method with optimal $omega$ using *$x^((0)) = 0$*.
 
   $
@@ -95,7 +19,7 @@
     -4x_2 + 8x_3 - x_4 &= -11, \
     -x_3 + 5x_4 &= -11.
   $
-
+][
   *Solution:*
 
   *Part (a)*
@@ -156,9 +80,9 @@
   $
 
   thus
-  
+
   $
-    det(T_j - lambda I_4) = 
+    det(T_j - lambda I_4) =
     det mat(
       -lambda, -0.5, 0, 0;
       -0.5, -lambda, 0.4, 0;
@@ -197,16 +121,20 @@
   - $x_4^((2)) = (1-1.535)(-2.5730) + frac(1.1535, 5)(-11 - (-1)(-0.2493)) = -2.2002$
 
   Thus,
-  #theorem[$
+  #solution-box[$
     x^((2)) = mat(-0.8471; 2.9203; -0.2493; -2.2002).
   $]
 ]
 
-#problem(number: "8", source: "Burden & Faires, Numerical Analysis, Exercise Set 7.3, #14")[
-  *Statement:* 
-  
-  Show that if a matrix $A$ is strictly diagonally dominant, then $||T_j||_infinity < 1$.
+== Compendium Problem 8
 
+#qa(auth: "Kyros Lim")[
+  *Source:* Burden & Faires, Numerical Analysis, Exercise Set 7.3, \#14
+
+  *Statement:*
+
+  Show that if a matrix $A$ is strictly diagonally dominant, then $||T_j||_infinity < 1$.
+][
   *Proof:*
 
   We know that the Jacobi iteration matrix $T_j = -D^(-1)(L + U)$. Also, we can denote the entries of $T_j$ as
@@ -228,4 +156,3 @@
 
   #align(right)[*Q.E.D.*]
 ]
-

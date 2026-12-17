@@ -1,40 +1,40 @@
+#import "assets.typ": compendium
+#show: compendium
 
-#include("miniarc2/AlbanoCompendiumProblems.typ")
+= Mini-Arc 2 Problem Compendium
 
-#pagebreak()
+#include "miniarc2/AlbanoCompendiumProblems.typ"
 
-#include("miniarc2/CelestinoLeo_Compendium.typ")
+#pagebreak(weak: true)
 
-#pagebreak()
+#include "miniarc2/CelestinoLeo_Compendium.typ"
 
-#include("miniarc2/DomondonGeron_Compendium_Problems.typ")
+#pagebreak(weak: true)
 
-#pagebreak()
+#include "miniarc2/DomondonGeron_Compendium_Problems.typ"
 
-#include("miniarc2/EsmaGeoriza.typ")
+#pagebreak(weak: true)
 
-#pagebreak()
+#include "miniarc2/EsmaGeoriza.typ"
 
 ay wala pa kay lance
 
-#pagebreak()
+#pagebreak(weak: true)
 
-#include("miniarc2/PactolinRenz_CompendiumProbs.typ")
+#include "miniarc2/PactolinRenz_CompendiumProbs.typ"
 
-#pagebreak()
+#pagebreak(weak: true)
 
-#include("miniarc2/PadillaKlex_CompendiumProblems.typ")
+#include "miniarc2/PadillaKlex_CompendiumProblems.typ"
 
-#pagebreak()
+#pagebreak(weak: true)
 
-#include("miniarc2/SaltingAmbernie_CompendiumProblems.typ")
+#include "miniarc2/SaltingAmbernie_CompendiumProblems.typ"
 
-#pagebreak()
+#pagebreak(weak: true)
 
-#include("miniarc2/JohnCompendiumProblems.typ")
+#include "miniarc2/JohnCompendiumProblems.typ"
 
-#pagebreak()
+#pagebreak(weak: true)
 
-#include("miniarc2/ZabalaRohan_CompendiumProblems.typ")
-
-#pagebreak()
+#include "miniarc2/ZabalaRohan_CompendiumProblems.typ"

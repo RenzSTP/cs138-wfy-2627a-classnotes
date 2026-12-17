@@ -1,34 +1,21 @@
-#set page("a4", numbering: "1", number-align: top + right)
-#set text(size: 12pt)
-#set par(justify: true)
+#import "../assets.typ": qa, solution-box
+
 #set math.mat(delim: "[")
 
-#let ink = black
-#let lightgray = rgb("#F2F2F2")
-#let midgray = rgb("#888888")
-
-#let problem(number: none, source: none, body) = block(
-  fill: white,
-  inset: 10pt,
-  radius: 4pt,
-  width: 100%,
-  stroke: (left: 3pt + ink),
-)[
-  #text(fill: ink, weight: "bold")[Compendium Problem #if number != none [#number]]
-  #if source != none [ #text(size: 9pt, fill: midgray)[(Source: #source)]]
-  #linebreak()
-  #body
-]
-
 = Compendium Problems (Tomista, Fatima Shine)
-#problem(number: "1", source: "Burden & Faires, Numerical Analysis, Exercise Set 7.3, #1a")[
+
+== Compendium Problem 1
+
+#qa(auth: "Tomista, Fatima Shine")[
+  *Source:* Burden & Faires, Numerical Analysis, Exercise Set 7.3, \#1a
+
   *Statement:* Find the first two iterations of the Jacobi method for
   the following linear system, using $x^((0)) = bold(0)$:
 
   $ 3x_1 - x_2 + x_3 &= 1 \
     3x_1 + 6x_2 + 2x_3 &= 0 \
     3x_1 + 3x_2 + 7x_3 &= 4 $
-
+][
   *Solution:*
 
   Solving each equation for its corresponding variable:
@@ -58,7 +45,11 @@
   $ bold(x^((2)) = (0.1429,\ -0.3571,\ 0.4286)) $
 ]
 
-#problem(number: "2", source: "Burden & Faires, Numerical Analysis, Exercise Set 7.3, #13")[
+== Compendium Problem 2
+
+#qa(auth: "Tomista, Fatima Shine")[
+  *Source:* Burden & Faires, Numerical Analysis, Exercise Set 7.3, \#13
+
   *Statement:*
 
   *(a)* Prove that
@@ -75,7 +66,7 @@
 
   *(b)* Apply the bounds to Exercise 1, when possible, using the
   $ell_infinity$ norm.
-
+][
   *Solution:*
 
   *Part (a)*
@@ -135,7 +126,11 @@
   $ bold(k = 69) $
 ]
 
-#problem(number: "Remix", source: "Compendium Problems 1 and 2")[
+== Remixed Problem
+
+#qa(auth: "Tomista, Fatima Shine")[
+  *Source:* Compendium Problems 1 and 2
+
   *Statement:* Let $A$ and $b$ be as in Compendium Problem 1, and let
   $x^((0)) = bold(0)$.
 
@@ -154,7 +149,7 @@
 
   *(f)* Compare the three answers. What happens to $k$ each time the
   required bound shrinks by a factor of $10^2$?
-
+][
   *Solution:*
 
   *(a)*
@@ -195,7 +190,7 @@
 
   *(f)*
 
-  #box(stroke: 0.5pt, inset: 8pt, radius: 3pt)[
+  #solution-box[
     $ 10^(-2) arrow.r k=39, quad
       10^(-4) arrow.r k=69, quad
       10^(-6) arrow.r k=99 $

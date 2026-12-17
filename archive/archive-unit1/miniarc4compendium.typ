@@ -1,19 +1,34 @@
-#pagebreak()
-= MiniArc4 Problem Compendium
-#pagebreak()
-#include("miniarc4/AranasJR.typ")
-#pagebreak()
-#include("miniarc4/DizonElla.typ")
-#pagebreak()
-#include("miniarc4/DomingoIan.typ")
-#pagebreak()
-#include("miniarc4/MatiasGabe.typ")
-#pagebreak()
-#include("miniarc4/OgnitaDean.typ")
-#pagebreak()
-#include("miniarc4/ReyesSamantha.typ")
-#pagebreak()
-#include("miniarc4/SarmientoLuis.typ")
-#pagebreak()
-#include("miniarc4/TinginReese.typ")
-#pagebreak()
+#import "assets.typ": compendium
+#show: compendium
+
+= Mini-Arc 4 Problem Compendium
+
+#include "miniarc4/AranasJR.typ"
+
+#pagebreak(weak: true)
+
+#include "miniarc4/DizonElla.typ"
+
+#pagebreak(weak: true)
+
+#include "miniarc4/DomingoIan.typ"
+
+#pagebreak(weak: true)
+
+#include "miniarc4/MatiasGabe.typ"
+
+#pagebreak(weak: true)
+
+#include "miniarc4/OgnitaDean.typ"
+
+#pagebreak(weak: true)
+
+#include "miniarc4/ReyesSamantha.typ"
+
+#pagebreak(weak: true)
+
+#include "miniarc4/SarmientoLuis.typ"
+
+#pagebreak(weak: true)
+
+#include "miniarc4/TinginReese.typ"

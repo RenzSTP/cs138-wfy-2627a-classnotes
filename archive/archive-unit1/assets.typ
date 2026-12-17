@@ -11,7 +11,13 @@
 #let qa-gap = 5pt
 #let qa-outer-gap = 0.85em
 
-#let question-box(body) = block(
+#let qa-attribution(body, auth) = if auth == none {
+  body
+} else {
+  grid(columns: 1fr, row-gutter: 6pt, body, align(right, text(weight: "bold", auth)))
+}
+
+#let question-box(body, auth: none) = block(
   width: 100%,
   fill: qa-question-fill,
   stroke: (left: qa-question-rule),
@@ -19,7 +25,7 @@
   above: 0pt,
   below: 0pt,
   radius: (right: 2pt),
-  text(fill: black, body),
+  text(fill: black, qa-attribution(body, auth)),
 )
 
 #let answer-box(body, auth: none) = block(
@@ -29,11 +35,7 @@
   inset: qa-padding,
   above: 0pt,
   below: 0pt,
-  if auth == none {
-    body
-  } else {
-    grid(columns: 1fr, row-gutter: 6pt, body, align(right, text(weight: "bold", auth)))
-  },
+  qa-attribution(body, auth),
 )
 
 #let qa(question, answer, auth: none) = block(
@@ -42,6 +44,46 @@
   below: qa-outer-gap,
   stack(dir: ttb, spacing: qa-gap, question-box(question), answer-box(answer, auth: auth)),
 )
+
+#let solution-box(body) = align(center)[
+  #box(stroke: 1pt, inset: 5pt)[#body]
+]
+
+#let compendium(body) = {
+  set page("a4", numbering: "1", number-align: top + right)
+  set text(size: 12pt, font: "New Computer Modern", lang: "en")
+  set par(justify: true)
+  body
+}
+
+#let compendium-cover() = page(paper: "a4", numbering: none)[
+  #set text(size: 12pt, font: "New Computer Modern", lang: "en")
+  #set par(justify: true)
+  #show title: set align(center)
+  #show title: set text(size: 48pt)
+  #align(center)[
+    #v(6em)
+    #title[PROBLEM \ COMPENDIUM]
+
+    #v(13em)
+    #align(center)[Presented to \ *UNIVERSITY OF THE PHILIPPINES\
+      DEPARTMENT OF COMPUTER SCIENCE*
+    ]
+
+    #v(18em)
+    #align(center)[
+      In partial fulfillment of the course \
+      *Elementary Numerical Computing II* \
+
+    ] #v(-0.5em)
+
+    \
+    #text(size: 10pt)[
+
+      #datetime.today().display("[month repr:long] [day], [year]")
+    ]
+  ]
+]
 
 // ── Lesson notes 
 //   #show: notes.with(title: [Power Method], subtitle: [Linear Algebra · Lesson 1])

@@ -1,36 +1,35 @@
-#pagebreak()
+#import "assets.typ": compendium
+#show: compendium
 
-#include("miniarc3/ArceoBasti_CompendiumProblems.typ")
+= Mini-Arc 3 Problem Compendium
 
-#pagebreak()
+#include "miniarc3/ArceoBasti_CompendiumProblems.typ"
 
-#include("miniarc3/ElizardeSamantha_CompendiumProblems.typ")
+#pagebreak(weak: true)
 
-#pagebreak()
+#include "miniarc3/ElizardeSamantha_CompendiumProblems.typ"
 
-#include("miniarc3/EsquilonaLiana_CompendiumProblem.typ")
+#pagebreak(weak: true)
 
-#pagebreak()
+#include "miniarc3/EsquilonaLiana_CompendiumProblem.typ"
 
-#include("miniarc3/FelixRaph_CompendiumProblems.typ")
+#pagebreak(weak: true)
 
-#pagebreak()
+#include "miniarc3/FelixRaph_CompendiumProblems.typ"
 
-#include("miniarc3/LimKyros_CompendiumProblems.typ")
+#pagebreak(weak: true)
 
-#pagebreak()
+#include "miniarc3/LimKyros_CompendiumProblems.typ"
 
-#include("miniarc3/ManzanoJohn_Compendium.typ")
+#pagebreak(weak: true)
 
-#pagebreak()
+#include "miniarc3/ManzanoJohn_Compendium.typ"
 
-#include("miniarc3/ParaguyaKatrin_Compedium.typ")
+#pagebreak(weak: true)
 
-#pagebreak()
+#include "miniarc3/ParaguyaKatrin_Compedium.typ"
+#include "miniarc3/TomistaShine_CompendiumProblem.typ"
 
-#include("miniarc3/TomistaShine_CompendiumProblem.typ")
+#pagebreak(weak: true)
 
-
-#pagebreak()
-
-#include("miniarc3/TorresLouie_CompendiumProblems.typ")
+#include "miniarc3/TorresLouie_CompendiumProblems.typ"
