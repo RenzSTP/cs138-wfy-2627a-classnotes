@@ -1,0 +1,16 @@
+name: Render main.pdf
+on: push
+jobs:
+  render-paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: typst-community/setup-typst@v5
+      # 🎉 Now Typst is installed!
+      - run: typst compile main.typ main.pdf
+      - name: Upload compiled PDF artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: compiled-pdf
+          path: main.pdf
+          retention-days: 30
