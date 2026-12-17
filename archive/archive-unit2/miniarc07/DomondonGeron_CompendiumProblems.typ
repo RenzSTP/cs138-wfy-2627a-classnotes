@@ -119,8 +119,65 @@ $ mat(delim: "[", u_1'; u_2'; v_1'; v_2')
 
 == Remixed Problem
 #qa(auth:"DOMONDON, GERON WARREN")[
-  Continue solving the BVP presented in compendium problem 1. Use two methods: Euler's and RK4 in solving the IVPs per Newton iteration, and compare their errors.
-][]
+  Continue solving the BVP $y'' = y e^y + y'$, $y(0) = 1$, $y'(1) = 2$ by the shooting method. Use the secant method to find the initial slope $t$. Use the explicit Euler method with $h = 1/2$ in solving the IVPs, and do two iterations of the secant method.
+][
+
+Recall that shooting reduces the BVP to finding a root of
+
+$ phi(t) = y'(1; t) - 2 = 0, $
+
+where $y(x; t)$ solves $y'' = y e^y + y'$ with $y(0) = 1$ and $y'(0) = t$.
+
+*The secant method*
+
+The secant method approximates the tangent line of $phi$ at $t_k$ with the line through the last two points $(t_(k-1), phi(t_(k-1)))$ and $(t_k, phi(t_k))$, that is, it uses the slope
+
+$ phi'(t_k) approx (phi(t_k) - phi(t_(k-1))) / (t_k - t_(k-1)) . $
+
+Taking the root of that line as the next iterate gives
+
+$ t_(k+1) = t_k - phi(t_k) (t_k - t_(k-1)) / (phi(t_k) - phi(t_(k-1))) . $
+
+Notice that this only needs values of $phi$, which means we only need $y'(1; t)$, so it is enough to integrate the $2 times 2$ system
+
+$ mat(delim: "[", u_1'; u_2') = mat(delim: "[", u_2; u_1 e^(u_1) + u_2), quad mat(delim: "[", u_1 (0); u_2 (0)) = mat(delim: "[", 1; t) . $
+
+The tradeoff is that the secant method needs two starting values, and $phi(t_(k-1))$ must be saved from the previous iteration, so that each iteration only requires one new IVP solve. We start from $t_0 = -2$ and choose $t_1 = -1$. We round $t_k$ to four decimal places for $k >= 2$ when integrating, and do no other rounding.
+
+*Worked example, $t_0 = -2$.* With $h = 1/2$, starting from $u_1 (0) = 1$ and $u_2 (0) = -2$:
+
+$ u_1 (1/2) = 1 + 1/2 (-2) = 0, quad u_2 (1/2) = -2 + 1/2 (1 dot e^1 + (-2)) = -1.640859086 $
+
+$ u_1 (1) = 0 + 1/2 (-1.640859086) = -0.820429543 $
+
+$ u_2 (1) = -1.640859086 + 1/2 (0 dot e^0 + (-1.640859086)) = -2.461288629 . $
+
+Hence, $y'(1; t_0) = -2.461288629$ and $phi(t_0) = -4.461288629$.
+
+*Worked example, $t_1 = -1$.* Starting from $u_1 (0) = 1$ and $u_2 (0) = -1$:
+
+$ u_1 (1/2) = 1 + 1/2 (-1) = 0.5, quad u_2 (1/2) = -1 + 1/2 (1 dot e^1 + (-1)) = -0.140859086 $
+
+$ u_1 (1) = 0.5 + 1/2 (-0.140859086) = 0.429570457 $
+
+$ u_2 (1) = -0.140859086 + 1/2 (0.5 e^(0.5) + (-0.140859086)) = 0.200891689 . $
+
+Hence, $y'(1; t_1) = 0.200891689$ and $phi(t_1) = -1.799108311$. Then,
+
+$ t_2 = -1 - (-1.799108311)(-1 - (-2)) / (-1.799108311 - (-4.461288629)) = -0.324197 . $
+
+Continuing in the same way, we get two iterations of the secant method:
+
+#table(
+  columns: 4,
+  [$k$], [$t_k$ (used)], [$y'(1; t_k)$], [$t_(k+1)$],
+  [1], [$-1$], [$0.200891689$], [$-0.324197426$],
+  [2], [$-0.3242$], [$2.277667527$], [$-0.414555305$],
+)
+
+where $phi(t_0)$ from above was used as the saved value in the first iteration, and $phi(t_1)$ was used in the second.
+
+]
 
 
 \
