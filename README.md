@@ -33,3 +33,11 @@ typst compile main.typ main.pdf
 to compile the main PDF file.
 
 This may take a few seconds, as the file is large (~700 pages).
+
+### GitHub actions build
+
+Alternatively, a GitHub Action builds the `main.pdf` file on every
+push, and retains the artifact for up to 30 days.
+
+Open the Actions tab of the repository and select the latest (first) run.
+`compiled-pdf` should be available, which will download `main.pdf`.
